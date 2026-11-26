@@ -2,11 +2,91 @@ import { track } from './analytics.js';
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
+function setupBoothView(figure, { reduced, finePointer, wide, supportsWebGL, loadScene }) {
+  const toggle = figure.querySelector('[data-view-toggle]');
+  const caption = figure.querySelector('[data-view-caption]');
+  const stillCaption = caption?.textContent;
+  const controls = figure.querySelector('[data-view-controls]');
+  let scene;
+  let failed = false;
+  let inView = true;
+
+  const isLive = () => figure.classList.contains('is-live');
+  const isAvailable = () => supportsWebGL && !failed && !reduced.matches && (wide.matches || !figure.hasAttribute('data-desktop-only'));
+  const updateVisibility = () => scene?.setVisible(inView && isLive() && !document.hidden);
+
+  function showLive(live) {
+    figure.classList.toggle('is-live', live);
+    toggle.textContent = live ? toggle.dataset.static : toggle.dataset.live;
+    if (caption) caption.textContent = live ? caption.dataset.model : stillCaption;
+    if (controls) controls.hidden = !live;
+    updateVisibility();
+  }
+
+  toggle.addEventListener('click', async () => {
+    if (isLive()) {
+      showLive(false);
+      return;
+    }
+    toggle.disabled = true;
+    toggle.setAttribute('aria-busy', 'true');
+    try {
+      if (!scene) {
+        const { createBoothScene } = await loadScene();
+        if (!isAvailable()) return;
+        scene = createBoothScene(figure.querySelector('[data-booth-canvas]'), {
+          onLoss: () => { failed = true; showLive(false); toggle.hidden = true; },
+        });
+      }
+      if (isAvailable()) showLive(true);
+    } catch {
+      failed = true;
+      toggle.hidden = true;
+    } finally {
+      toggle.disabled = false;
+      toggle.removeAttribute('aria-busy');
+    }
+  });
+
+  controls?.addEventListener('click', (event) => {
+    const selected = event.target.closest('[data-camera]');
+    if (!selected || !scene) return;
+    scene.setView(selected.dataset.camera);
+    controls.querySelectorAll('[data-camera]').forEach((button) => button.setAttribute('aria-pressed', String(button === selected)));
+  });
+
+  figure.addEventListener('pointermove', (event) => {
+    if (reduced.matches || !finePointer.matches) return;
+    const bounds = figure.getBoundingClientRect();
+    const x = clamp((event.clientX - bounds.left) / bounds.width * 2 - 1, -1, 1);
+    const y = clamp((event.clientY - bounds.top) / bounds.height * 2 - 1, -1, 1);
+    scene?.setPointer(x, y);
+    figure.style.setProperty('--hero-x', `${x * 4}px`);
+    figure.style.setProperty('--hero-y', `${y * 4}px`);
+  }, { passive: true });
+  figure.addEventListener('pointerleave', () => {
+    scene?.setPointer(0, 0);
+    figure.style.removeProperty('--hero-x');
+    figure.style.removeProperty('--hero-y');
+  });
+
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    updateVisibility();
+  }).observe(figure);
+
+  return {
+    sync() {
+      toggle.hidden = !isAvailable();
+      if (toggle.hidden) showLive(false);
+    },
+    updateVisibility,
+  };
+}
+
 export function setupMotion(reduced) {
   const header = document.querySelector('.site-header');
   const progressBar = document.querySelector('.scroll-progress span');
-  const hero = document.querySelector('[data-hero-visual]');
-  const view = hero.querySelector('[data-view-toggle]');
   const process = document.querySelector('.process');
   const layout = process.querySelector('.process-layout');
   const assembly = process.querySelector('[data-assembly]');
@@ -20,12 +100,9 @@ export function setupMotion(reduced) {
   const desktop = matchMedia('(min-width: 900px) and (min-height: 700px)');
   const supportsWebGL = typeof WebGL2RenderingContext !== 'undefined';
   let sceneModule;
-  let heroScene;
-  let heroFailed = false;
   let assemblyScene;
   let assemblyPending = false;
   let assemblyFailed = false;
-  let heroInView = true;
   let processNear = false;
   let lastStage = -1;
   let scheduled = 0;
@@ -36,52 +113,7 @@ export function setupMotion(reduced) {
     return sceneModule;
   }
 
-  function heroMode(live) {
-    hero.classList.toggle('is-live', live);
-    view.textContent = live ? view.dataset.static : view.dataset.live;
-    heroScene?.setVisible(live && heroInView && !document.hidden);
-  }
-
-  view.removeAttribute('aria-pressed');
-  view.addEventListener('click', async () => {
-    if (hero.classList.contains('is-live')) {
-      heroMode(false);
-      return;
-    }
-
-    view.disabled = true;
-    view.setAttribute('aria-busy', 'true');
-    try {
-      if (!heroScene) {
-        const { createBoothScene } = await loadScene();
-        heroScene = createBoothScene(hero.querySelector('[data-hero-canvas]'), {
-          onLoss: () => { heroFailed = true; heroMode(false); view.hidden = true; },
-        });
-      }
-      if (!reduced.matches && wide.matches) heroMode(true);
-    } catch {
-      heroFailed = true;
-      view.hidden = true;
-    } finally {
-      view.disabled = false;
-      view.removeAttribute('aria-busy');
-    }
-  });
-
-  hero.addEventListener('pointermove', (event) => {
-    if (reduced.matches || !finePointer.matches) return;
-    const bounds = hero.getBoundingClientRect();
-    const x = clamp((event.clientX - bounds.left) / bounds.width * 2 - 1, -1, 1);
-    const y = clamp((event.clientY - bounds.top) / bounds.height * 2 - 1, -1, 1);
-    heroScene?.setPointer(x, y);
-    hero.style.setProperty('--hero-x', `${x * 4}px`);
-    hero.style.setProperty('--hero-y', `${y * 4}px`);
-  }, { passive: true });
-  hero.addEventListener('pointerleave', () => {
-    heroScene?.setPointer(0, 0);
-    hero.style.removeProperty('--hero-x');
-    hero.style.removeProperty('--hero-y');
-  });
+  const boothViews = [...document.querySelectorAll('[data-booth-view]')].map((figure) => setupBoothView(figure, { reduced, finePointer, wide, supportsWebGL, loadScene }));
 
   async function prepareAssembly() {
     if (!processNear || !desktop.matches || reduced.matches || !supportsWebGL || assemblyScene || assemblyPending || assemblyFailed) return;
@@ -155,8 +187,7 @@ export function setupMotion(reduced) {
       caption.textContent = staticCaption;
     }
     if (reduced.matches) gallery.forEach((card) => card.style.removeProperty('--photo-y'));
-    view.hidden = heroFailed || !supportsWebGL || !wide.matches || reduced.matches;
-    if (view.hidden) heroMode(false);
+    boothViews.forEach((view) => view.sync());
     prepareAssembly();
     queueUpdate();
   }
@@ -178,10 +209,6 @@ export function setupMotion(reduced) {
       processNear = entry.isIntersecting;
       prepareAssembly();
     }, { rootMargin: '300px 0px' }).observe(process);
-    new IntersectionObserver(([entry]) => {
-      heroInView = entry.isIntersecting;
-      heroScene?.setVisible(heroInView && hero.classList.contains('is-live') && !document.hidden);
-    }).observe(hero);
     const signals = new IntersectionObserver((entries) => {
       entries.forEach(({ target, isIntersecting }) => {
         if (!isIntersecting) return;
@@ -223,7 +250,7 @@ export function setupMotion(reduced) {
   window.addEventListener('resize', queueUpdate, { passive: true });
   window.addEventListener('scroll', queueUpdate, { passive: true });
   document.addEventListener('visibilitychange', () => {
-    heroScene?.setVisible(heroInView && hero.classList.contains('is-live') && !document.hidden);
+    boothViews.forEach((view) => view.updateVisibility());
     queueUpdate();
   });
   syncMotion();

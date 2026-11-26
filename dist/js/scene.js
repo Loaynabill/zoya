@@ -96,7 +96,7 @@ function makeBooth(scene, onTexture) {
     box(group.frame, frameMaterial, [.27, .29, 5.28], [x, 3.71, 0]);
   });
   [-2.52, 2.52].forEach((z) => box(group.frame, frameMaterial, [8.15, .29, .29], [0, 3.71, z]));
-  box(group.frame, graphite, [7.82, .10, 5.02], [0, 3.69, 0]);
+  box(group.frame, graphite, [7.82, .10, 5.02], [0, 3.69, 0]).name = 'canopy';
   box(group.walls, backMaterial, [7.76, 3.37, .13], [0, 1.91, -2.47]);
   box(group.walls, leftMaterial, [.13, 3.31, 4.82], [-3.88, 1.87, 0]);
 
@@ -187,6 +187,8 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
   const pointer = new THREE.Vector2();
   const pointerGoal = new THREE.Vector2();
   const booth = makeBooth(scene, requestRender);
+  const canopy = booth.frame.getObjectByName('canopy');
+  let view = 'perspective';
   const grid = new THREE.GridHelper(18, 36, 0x8f79ab, 0x4c3b62);
   grid.material.transparent = true;
   grid.material.depthWrite = false;
@@ -269,9 +271,15 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
     purple.intensity = light * 18;
     warm.intensity = light * 18;
 
-    const azimuth = (assembly ? MathUtils.lerp(.65, .39, finish) : .40) + pointer.x * .075;
-    const pitch = (assembly ? MathUtils.lerp(.51, .32, finish) : .25) + pointer.y * .048;
-    camera.position.set(Math.sin(azimuth) * 16, target.y + Math.sin(pitch) * 16, Math.cos(azimuth) * 16);
+    canopy.visible = view !== 'top';
+    if (view === 'top') camera.position.set(0, target.y + 16, .001);
+    else if (view === 'front') camera.position.set(0, target.y, 16);
+    else if (view === 'side') camera.position.set(16, target.y, 0);
+    else {
+      const azimuth = (assembly ? MathUtils.lerp(.65, .39, finish) : .40) + pointer.x * .075;
+      const pitch = (assembly ? MathUtils.lerp(.51, .32, finish) : .25) + pointer.y * .048;
+      camera.position.set(Math.sin(azimuth) * 16, target.y + Math.sin(pitch) * 16, Math.cos(azimuth) * 16);
+    }
     camera.lookAt(target);
     renderer.render(scene, camera);
     if (progress !== progressGoal || pointer.distanceToSquared(pointerGoal) > .00001) requestRender();
@@ -297,6 +305,10 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
     },
     setPointer(x, y) {
       pointerGoal.set(x, y);
+      requestRender();
+    },
+    setView(value) {
+      view = value;
       requestRender();
     },
     setVisible(value) {
