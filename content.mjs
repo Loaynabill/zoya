@@ -28,7 +28,7 @@ export const projects = [
 
 export const copy = {
   en: {
-    direction: 'ltr', locale: 'en_US', font: 'roboto', other: '/ar/', otherLabel: 'ع', otherName: 'العربية',
+    direction: 'ltr', locale: 'en_US', font: 'roboto', otherLabel: 'ع', otherName: 'العربية',
     title: 'ZOYA Portal | Design Your Exhibition Booth Online',
     description: 'Design your exhibition booth online with ZOYA. Preview it in 3D, review your quotation and submit your request before paying.',
     skip: 'Skip to content', mainNav: 'Main navigation', footerNav: 'Footer navigation',
@@ -95,7 +95,7 @@ export const copy = {
     footerDescription: 'Online exhibition booth design and ordering.', faqLink: 'FAQ',
   },
   ar: {
-    direction: 'rtl', locale: 'ar_SA', font: 'noto-arabic', other: '/en/', otherLabel: 'EN', otherName: 'English',
+    direction: 'rtl', locale: 'ar_SA', font: 'noto-arabic', otherLabel: 'EN', otherName: 'English',
     title: 'بوابة زويا | صمّم جناح معرضك أونلاين',
     description: 'صمّم جناح معرضك على بوابة زويا، وعاينه ثلاثي الأبعاد، وراجع السعر بالتفصيل قبل إرسال طلبك.',
     skip: 'انتقل إلى المحتوى', mainNav: 'القائمة الرئيسية', footerNav: 'روابط التذييل',

@@ -15,7 +15,7 @@ export function track(event, details = {}) {
 export function setupPortalLinks() {
   const campaign = new URLSearchParams(location.search);
   const decorate = (url) => {
-    const destination = new URL(url, location.origin);
+    const destination = new URL(url, document.baseURI);
     campaignKeys.forEach((key) => {
       const value = campaign.get(key);
       if (value && value.length <= 150 && !destination.searchParams.has(key)) destination.searchParams.set(key, value);

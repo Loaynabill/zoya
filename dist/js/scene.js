@@ -161,7 +161,7 @@ function makeBooth(scene, onTexture) {
   box(group.details, violet, [2.29, 1.16, .019], [-1.38, 2.26, -2.28], false);
   box(group.details, stone, [2.60, 1.10, .082], [1.31, 2.26, -2.345]);
   const loader = new THREE.TextureLoader();
-  loader.load('/assets/mark.webp', (texture) => {
+  loader.load(new URL('../assets/mark.webp', import.meta.url).href, (texture) => {
     texture.colorSpace = THREE.SRGBColorSpace;
     const logo = new THREE.Mesh(new THREE.PlaneGeometry(.69, .69), new THREE.MeshBasicMaterial({ map: texture, transparent: true }));
     logo.position.set(1.31, 2.26, -2.289);

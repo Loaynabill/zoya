@@ -4,14 +4,14 @@ Vanilla JavaScript, CSS, and static HTML. The default page is Arabic with right-
 
 ## Run locally
 
-Use Node.js 20 or later from the `zoya-portal` directory.
+Open `dist/index.html` for a static preview with styles and images. To use the gallery controls and 3D animations, run the local server with Node.js 20 or later from the `zoya-portal` directory.
 
 ```sh
 npm run build
 npm start
 ```
 
-Open `http://127.0.0.1:4173`. The `dist` directory can also be deployed to a static host with directory-index support. Run `npm run build` after changing `page.html`, `content.mjs`, or the portal or site URLs in `dist/js/config.js`.
+Open `http://127.0.0.1:4173`. Deploy the complete `dist` directory to a static host with directory-index support. Run `npm run build` after changing `page.template`, `content.mjs`, or the portal or site URLs in `dist/js/config.js`.
 
 ## Portal and campaign tracking
 

@@ -2,7 +2,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { copy, projects } from './content.mjs';
 import { config } from './dist/js/config.js';
 
-const template = await readFile(new URL('./page.html', import.meta.url), 'utf8');
+const template = await readFile(new URL('./page.template', import.meta.url), 'utf8');
 const origin = config.siteOrigin.replace(/\/$/, '');
 const icons = {
   check: '<path d="m5 12 4 4L19 6"/>',
@@ -23,19 +23,20 @@ const serialize = (object) => JSON.stringify(object).replace(/</g, '\\u003c');
 const navigation = ['how-it-works', 'design-methods', 'our-work', 'pricing'];
 const methods = ['components', 'smart', 'studio', 'templates'];
 
-for (const [lang, local] of Object.entries(copy)) {
+function renderPage(lang, local, assetBase) {
   const rtl = local.direction === 'rtl';
-  const home = `/${lang}/`;
+  const otherLang = rtl ? 'en' : 'ar';
+  const asset = (path) => `${assetBase}assets/${path}`;
   const nav = local.nav.map((name, i) => `<a href="#${navigation[i]}">${escape(name)}</a>`).join('');
   const photos = projects.map((project) => {
     const [title, category, ...alts] = project[lang];
-    return { id: project.id, title, category, photos: alts.map((alt, index) => ({ alt, src: `/assets/work/${project.id}-${index + 1}.webp` })) };
+    return { id: project.id, title, category, photos: alts.map((alt, index) => ({ alt, src: asset(`work/${project.id}-${index + 1}.webp`) })) };
   });
 
   const fields = {
     ...Object.fromEntries(Object.entries(local).filter(([, value]) => typeof value === 'string').map(([key, value]) => [key, escape(value)])),
-    lang, home, origin: escape(origin), canonical: escape(`${origin}${home}`), portal: escape(config.portalUrl),
-    otherLang: rtl ? 'en' : 'ar',
+    lang, assetBase, origin: escape(origin), canonical: escape(`${origin}/${lang}/`), portal: escape(config.portalUrl),
+    otherLang, other: `${assetBase}${otherLang}/index.html`,
     check: icon('check'), sun: icon('sun'), close: icon('close'),
     chevronPrev: icon(rtl ? 'right' : 'left'), chevronNext: icon(rtl ? 'left' : 'right'),
     nav,
@@ -43,8 +44,12 @@ for (const [lang, local] of Object.entries(copy)) {
     schema: serialize({ '@context': 'https://schema.org', '@type': 'Organization', name: 'ZOYA', url: `${origin}/`, logo: `${origin}/assets/mark.webp` }),
     benefits: local.benefits.map((label, i) => `<li>${icon(['layers', 'cube', 'receipt'][i])}<span>${escape(label)}</span></li>`).join(''),
     steps: local.steps.map(([title, text, stage], i) => `<li data-stage="${escape(stage)}"><span class="step-number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${escape(title)}</h3><p>${escape(text)}</p></div></li>`).join(''),
-    methods: local.methods.map(([title, text], i) => `<article class="method-card"><div class="method-image"><img src="/assets/method-${methods[i]}.webp" alt="" width="680" height="424" loading="lazy" decoding="async"></div><div class="method-copy"><h3>${escape(title)}</h3><p>${escape(text)}</p></div></article>`).join(''),
-    projects: photos.map((project) => `<article class="work-card" data-reveal><a href="${project.photos[0].src}" data-project="${project.id}"><div class="work-image"><img src="/assets/work/${project.id}-cover.webp" srcset="/assets/work/${project.id}-cover-small.webp 560w, /assets/work/${project.id}-cover.webp 960w" sizes="(max-width: 620px) 92vw, 48vw" alt="${escape(project.photos[0].alt)}" width="960" height="672" loading="lazy" decoding="async"></div><div class="work-copy"><div><p>${escape(project.category)}</p><h3>${escape(project.title)}</h3></div><span class="work-open">${icon('expand')}</span></div></a></article>`).join(''),
+    methods: local.methods.map(([title, text], i) => `<article class="method-card"><div class="method-image"><img src="${asset(`method-${methods[i]}.webp`)}" alt="" width="680" height="424" loading="lazy" decoding="async"></div><div class="method-copy"><h3>${escape(title)}</h3><p>${escape(text)}</p></div></article>`).join(''),
+    projects: photos.map((project) => {
+      const cover = asset(`work/${project.id}-cover.webp`);
+      const small = asset(`work/${project.id}-cover-small.webp`);
+      return `<article class="work-card" data-reveal><a href="${project.photos[0].src}" data-project="${project.id}"><div class="work-image"><img src="${cover}" srcset="${small} 560w, ${cover} 960w" sizes="(max-width: 620px) 92vw, 48vw" alt="${escape(project.photos[0].alt)}" width="960" height="672" loading="lazy" decoding="async"></div><div class="work-copy"><div><p>${escape(project.category)}</p><h3>${escape(project.title)}</h3></div><span class="work-open">${icon('expand')}</span></div></a></article>`;
+    }).join(''),
     photos: serialize(photos),
     catalog: local.catalog.map((label) => `<li>${escape(label)}</li>`).join(''),
     formula: local.formula.map((label) => `<span>${escape(label)}</span>`).join('<span aria-label="×" class="multiply">×</span>'),
@@ -53,12 +58,15 @@ for (const [lang, local] of Object.entries(copy)) {
     faq: local.faq.map(([question, answer]) => `<details><summary>${escape(question)}<span aria-hidden="true"></span></summary><p>${escape(answer)}</p></details>`).join(''),
   };
 
-  const html = template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
+  return template.replace(/\{\{(\w+)\}\}/g, (_, key) => {
     if (!(key in fields)) throw new Error(`Missing ${lang} field: ${key}`);
     return fields[key];
   });
+}
+
+for (const [lang, local] of Object.entries(copy)) {
   const directory = new URL(`./dist/${lang}/`, import.meta.url);
   await mkdir(directory, { recursive: true });
-  await writeFile(new URL('index.html', directory), html);
-  if (rtl) await writeFile(new URL('./dist/index.html', import.meta.url), html);
+  await writeFile(new URL('index.html', directory), renderPage(lang, local, '../'));
 }
+await writeFile(new URL('./dist/index.html', import.meta.url), renderPage('ar', copy.ar, './'));
