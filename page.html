@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{direction}}" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100a1c">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZOYA Portal">
+  <meta property="og:locale" content="{{locale}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="{{origin}}/assets/hero.webp">
+  <meta property="og:image:alt" content="{{heroAlt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="ar" href="{{origin}}/ar/">
+  <link rel="alternate" hreflang="en" href="{{origin}}/en/">
+  <link rel="alternate" hreflang="x-default" href="{{origin}}/">
+  <link rel="icon" href="/assets/mark.webp" type="image/webp">
+  <link rel="preload" href="/assets/{{font}}.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">{{schema}}</script>
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">{{skip}}</a>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="{{home}}" aria-label="ZOYA Portal">
+        <img src="/assets/mark.webp" width="39" height="39" alt="">
+        <span class="brand-name" dir="ltr">ZOYA<span>PORTAL</span></span>
+      </a>
+      <nav class="main-nav" id="main-nav" aria-label="{{mainNav}}">{{nav}}</nav>
+      <div class="header-actions">
+        <a class="language" href="{{other}}" lang="{{otherLang}}" hreflang="{{otherLang}}" aria-label="{{otherName}}">{{otherLabel}}</a>
+        <button class="icon-control theme-toggle" type="button" aria-label="{{themeLabel}}" aria-pressed="false" hidden>{{sun}}</button>
+        <a class="login" href="{{portal}}" data-portal="sign_in">{{signIn}}</a>
+        <a class="button button-small" href="{{portal}}" data-portal="header" data-magnetic>{{ctaShort}}</a>
+        <button class="icon-control menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="{{menuLabel}}" hidden><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-enter">{{heroLabel}}</p>
+          <h1 id="hero-title" class="hero-enter">{{heroTitle}}<br><em>{{heroAccent}}</em></h1>
+          <p class="hero-description hero-enter">{{heroDescription}}</p>
+          <div class="hero-actions hero-enter">
+            <a class="button" href="{{portal}}" data-portal="hero" data-magnetic>{{cta}}</a>
+            <a class="button button-outline" href="#our-work">{{seeWork}}</a>
+          </div>
+          <p class="hero-note hero-enter">{{check}} {{paymentNote}}</p>
+        </div>
+        <figure class="hero-visual" data-hero-visual>
+          <div class="hero-grid" aria-hidden="true"></div>
+          <picture class="hero-poster">
+            <source media="(max-width: 620px)" srcset="/assets/hero-small.webp">
+            <img src="/assets/hero.webp" width="1536" height="1024" fetchpriority="high" alt="{{heroAlt}}">
+          </picture>
+          <div class="hero-canvas" data-hero-canvas aria-hidden="true"></div>
+          <figcaption class="visual-caption"><span>{{concept}}</span><button class="view-toggle" type="button" hidden data-view-toggle data-live="{{liveView}}" data-static="{{staticView}}" aria-pressed="false">{{liveView}}</button></figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="benefit-rail">
+      <ul class="shell">{{benefits}}</ul>
+    </div>
+
+    <section class="section why" id="why-zoya" aria-labelledby="why-title">
+      <div class="shell split-intro" data-reveal>
+        <div><p class="eyebrow">{{whyLabel}}</p><h2 id="why-title">{{whyTitle}}</h2></div>
+        <div><p class="lead">{{whyDescription}}</p><a class="text-link" href="#how-it-works">{{seeProcess}}</a></div>
+      </div>
+    </section>
+
+    <section class="process" id="how-it-works" aria-labelledby="process-title">
+      <div class="shell process-layout">
+        <div class="process-copy">
+          <p class="eyebrow">{{processLabel}}</p>
+          <h2 id="process-title">{{processTitle}}</h2>
+          <ol class="steps">{{steps}}</ol>
+        </div>
+        <figure class="assembly" data-assembly>
+          <div class="assembly-grid" aria-hidden="true"></div>
+          <img class="assembly-poster" src="/assets/assembly.webp" width="1200" height="720" loading="lazy" decoding="async" alt="{{assemblyAlt}}">
+          <div class="assembly-canvas" data-assembly-canvas aria-hidden="true"></div>
+          <figcaption><span>{{assemblyLabel}}</span><span data-stage-text>{{staticStage}}</span></figcaption>
+          <div class="assembly-meter" aria-hidden="true"><span></span></div>
+        </figure>
+      </div>
+    </section>
+
+    <aside class="inline-cta" aria-label="{{cta}}"><div class="shell band-inner"><p>{{band}}</p><a class="button" href="{{portal}}" data-portal="after_process" data-magnetic>{{cta}}</a></div></aside>
+
+    <section class="section methods" id="design-methods" aria-labelledby="methods-title">
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <div><p class="eyebrow">{{methodsLabel}}</p><h2 id="methods-title">{{methodsTitle}}</h2><p class="lead">{{methodsDescription}}</p></div>
+          <div class="carousel-controls" data-method-controls hidden>
+            <button type="button" class="icon-control" data-method-prev aria-controls="method-track" aria-label="{{prevMethod}}">{{chevronPrev}}</button>
+            <button type="button" class="icon-control" data-method-next aria-controls="method-track" aria-label="{{nextMethod}}">{{chevronNext}}</button>
+          </div>
+        </div>
+        <div class="method-track" id="method-track" tabindex="0" aria-label="{{methodsLabel}}">{{methods}}</div>
+      </div>
+    </section>
+
+    <section class="section work" id="our-work" aria-labelledby="work-title">
+      <div class="shell">
+        <div class="split-intro" data-reveal><div><p class="eyebrow">{{workLabel}}</p><h2 id="work-title">{{workTitle}}</h2></div><p class="lead">{{workDescription}}</p></div>
+        <div class="work-grid">{{projects}}</div>
+      </div>
+    </section>
+
+    <section class="section catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="shell">
+        <div class="split-intro" data-reveal><div><p class="eyebrow">{{catalogLabel}}</p><h2 id="catalog-title">{{catalogTitle}}</h2></div><p class="lead">{{catalogDescription}}</p></div>
+        <ul class="catalog-list">{{catalog}}</ul>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="shell pricing-layout">
+        <div data-reveal><p class="eyebrow">{{pricingLabel}}</p><h2 id="pricing-title">{{pricingTitle}}</h2><p class="lead">{{pricingDescription}}</p><a class="button" href="{{portal}}" data-portal="pricing" data-magnetic>{{cta}}</a></div>
+        <div class="price-details" data-reveal>
+          <p class="formula">{{formula}}</p>
+          <ul>{{charges}}</ul>
+          <p>{{totalNote}}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section orders" id="order-process" aria-labelledby="orders-title">
+      <div class="shell">
+        <div class="split-intro" data-reveal><div><p class="eyebrow">{{ordersLabel}}</p><h2 id="orders-title">{{ordersTitle}}</h2></div><p class="lead">{{ordersDescription}}</p></div>
+        <ol class="order-track">{{orders}}</ol>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="shell faq-layout">
+        <div data-reveal><p class="eyebrow">{{faqLabel}}</p><h2 id="faq-title">{{faqTitle}}</h2></div>
+        <div class="faq-list">{{faq}}</div>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="final-title">
+      <div class="shell final-inner" data-reveal>
+        <h2 id="final-title">{{finalTitle}}</h2>
+        <p>{{finalDescription}}</p>
+        <a class="button" href="{{portal}}" data-portal="footer" data-magnetic>{{cta}}</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><a class="brand" href="#top" aria-label="ZOYA Portal"><img src="/assets/mark.webp" width="39" height="39" alt=""><span class="brand-name" dir="ltr">ZOYA<span>PORTAL</span></span></a><p>{{footerDescription}}</p></div>
+      <nav aria-label="{{footerNav}}">{{footerLinks}}</nav>
+      <a class="language" href="{{other}}" lang="{{otherLang}}" hreflang="{{otherLang}}" aria-label="{{otherName}}">{{otherName}}</a>
+    </div>
+  </footer>
+
+  <dialog class="gallery-dialog" aria-labelledby="gallery-title" data-gallery>
+    <div class="dialog-head"><h2 id="gallery-title"></h2><button type="button" class="icon-control" data-gallery-close aria-label="{{closeGallery}}">{{close}}</button></div>
+    <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+    <div class="dialog-actions">
+      <button type="button" class="icon-control" data-gallery-prev aria-label="{{prevPhoto}}">{{chevronPrev}}</button>
+      <span data-gallery-count aria-live="polite"></span>
+      <button type="button" class="icon-control" data-gallery-next aria-label="{{nextPhoto}}">{{chevronNext}}</button>
+    </div>
+  </dialog>
+  <script type="application/json" id="project-photos">{{photos}}</script>
+</body>
+</html>
