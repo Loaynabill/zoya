@@ -44,6 +44,38 @@ function shadowTexture() {
   return new THREE.CanvasTexture(canvas);
 }
 
+function displayTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 256;
+  const ctx = canvas.getContext('2d');
+  const background = ctx.createLinearGradient(0, 0, 512, 256);
+  background.addColorStop(0, '#1d1030');
+  background.addColorStop(1, '#461c68');
+  ctx.fillStyle = background;
+  ctx.fillRect(0, 0, 512, 256);
+
+  // Draw a simple floor plan for the display built into the booth.
+  ctx.strokeStyle = '#936bb4';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(296, 44, 174, 168);
+  ctx.strokeRect(311, 60, 62, 62);
+  ctx.strokeRect(389, 60, 66, 100);
+  ctx.strokeRect(311, 138, 62, 59);
+  ctx.fillStyle = '#b6f85f';
+  ctx.fillRect(389, 175, 66, 22);
+  ctx.fillRect(39, 70, 33, 5);
+  ctx.fillStyle = '#f7f1ff';
+  ctx.font = '700 74px Arial, sans-serif';
+  ctx.fillText('ZOYA', 35, 150);
+  ctx.font = '600 25px Arial, sans-serif';
+  ctx.fillText('PORTAL', 40, 188);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
 function makeBooth(scene, onTexture) {
   const standard = (color, roughness = .6, metalness = .05, options = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...options });
   const glow = (color, strength = 1.15) => standard(color, .35, 0, { emissive: color, emissiveIntensity: strength });
@@ -54,6 +86,9 @@ function makeBooth(scene, onTexture) {
   const floorMaterial = standard(0x827e8e, .78, .04);
   const stone = standard(0xece1d9, .55, .04, { map: surfaceTexture() });
   const oak = standard(0xe9d9be, .68, .05, { map: surfaceTexture(true) });
+  const bronze = standard(0xa17a52, .44, .45);
+  const upholstery = standard(0x77708b, .96, 0);
+  const rug = standard(0x343643, .98, 0);
   const black = standard(0x141118, .6, .17);
   const foliage = standard(0x617e24, .9, 0);
   const stalk = standard(0x4f392d, .91, 0);
@@ -61,6 +96,7 @@ function makeBooth(scene, onTexture) {
   const violet = glow(0x873de5, .95);
   const lavender = glow(0xb485f4, .72);
   const spot = glow(0xffe5bd, 1.6);
+  const display = new THREE.MeshBasicMaterial({ map: displayTexture(), toneMapped: false });
   const group = Object.fromEntries(Object.keys(stages).map((name) => [name, new THREE.Group()]));
   Object.values(group).forEach((part) => scene.add(part));
   const unit = new THREE.BoxGeometry(1, 1, 1);
@@ -75,56 +111,119 @@ function makeBooth(scene, onTexture) {
     return mesh;
   }
 
-  function cylinder(parent, material, radii, height, at) {
+  function cylinder(parent, material, radii, height, at, casts = true) {
     const mesh = new THREE.Mesh(new THREE.CylinderGeometry(...radii, height, 20), material);
     mesh.position.set(...at);
-    mesh.castShadow = true;
+    mesh.castShadow = casts;
     mesh.receiveShadow = true;
     parent.add(mesh);
     return mesh;
   }
 
-  box(group.platform, graphite, [8.45, .17, 5.6], [0, .11, 0]);
-  for (let x = 0; x < 8; x += 1) {
-    for (let z = 0; z < 5; z += 1) {
-      box(group.platform, floorMaterial, [1.039, .027, 1.102], [(x - 3.5) * 1.047, .202, (z - 2) * 1.11], false);
-    }
+  function plane(parent, material, size, at) {
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(...size), material);
+    mesh.position.set(...at);
+    parent.add(mesh);
+    return mesh;
   }
+
+  function boxInstances(parent, material, size, positions, casts = true) {
+    const instances = new THREE.InstancedMesh(unit, material, positions.length);
+    const shape = new THREE.Object3D();
+    shape.scale.set(...size);
+    positions.forEach((position, index) => {
+      shape.position.set(...position);
+      shape.updateMatrix();
+      instances.setMatrixAt(index, shape.matrix);
+    });
+    instances.castShadow = casts;
+    instances.receiveShadow = true;
+    parent.add(instances);
+  }
+
+  function zone(parent, name, at = [0, 0, 0]) {
+    const component = new THREE.Group();
+    component.name = name;
+    component.position.set(...at);
+    parent.add(component);
+    return component;
+  }
+
+  box(group.platform, graphite, [8.45, .17, 5.6], [0, .11, 0]);
+  box(group.platform, bronze, [8.38, .025, .022], [0, .153, 2.795], false);
+  const tiles = Array.from({ length: 40 }, (_, i) => [(i % 8 - 3.5) * 1.047, .202, (Math.floor(i / 8) - 2) * 1.11]);
+  boxInstances(group.platform, floorMaterial, [1.039, .027, 1.102], tiles, false);
 
   [-3.94, 3.94].forEach((x) => {
     [-2.52, 2.52].forEach((z) => box(group.frame, frameMaterial, [.27, 3.61, .28], [x, 2.005, z]));
     box(group.frame, frameMaterial, [.27, .29, 5.28], [x, 3.71, 0]);
   });
   [-2.52, 2.52].forEach((z) => box(group.frame, frameMaterial, [8.15, .29, .29], [0, 3.71, z]));
-  box(group.frame, graphite, [7.82, .10, 5.02], [0, 3.69, 0]).name = 'canopy';
+  const canopy = zone(group.frame, 'canopy');
+  box(canopy, graphite, [7.82, .10, 1.20], [0, 3.69, -1.89]);
+  box(canopy, graphite, [7.82, .10, .88], [0, 3.69, 1.95]);
+  boxInstances(canopy, frameMaterial, [.085, .07, 5.02], [-2.55, -.85, .85, 2.55].map((x) => [x, 3.66, 0]));
+  boxInstances(canopy, graphite, [7.82, .085, .11], [-1.2, 1.3].map((z) => [0, 3.66, z]));
+
   box(group.walls, backMaterial, [7.76, 3.37, .13], [0, 1.91, -2.47]);
   box(group.walls, leftMaterial, [.13, 3.31, 4.82], [-3.88, 1.87, 0]);
-
-  function fins(material, count, x, depth, start, spacing, width) {
-    const slats = new THREE.InstancedMesh(unit, material, count);
-    const shape = new THREE.Object3D();
-    for (let i = 0; i < count; i += 1) {
-      shape.position.set(x, 1.89, start + i * spacing);
-      shape.scale.set(depth, 3.34, width);
-      shape.updateMatrix();
-      slats.setMatrixAt(i, shape.matrix);
-    }
-    slats.castShadow = true;
-    slats.receiveShadow = true;
-    group.walls.add(slats);
-  }
-
-  fins(frameMaterial, 14, 3.93, .21, -2.30, .355, .070);
-  fins(leftMaterial, 27, -3.77, .12, -2.29, .175, .052);
+  boxInstances(group.walls, frameMaterial, [.21, 3.34, .07], Array.from({ length: 8 }, (_, i) => [3.93, 1.89, -2.30 + i * .32]));
+  boxInstances(group.walls, leftMaterial, [.12, 3.34, .052], Array.from({ length: 27 }, (_, i) => [-3.77, 1.89, -2.29 + i * .175]));
   [-2.58, .05, 2.59].forEach((x) => box(group.walls, graphite, [.022, 3.27, .015], [x, 1.86, -2.397], false));
+  box(group.walls, graphite, [2.42, 3.22, .07], [2.45, 1.83, -2.362], false);
+  boxInstances(group.walls, oak, [.057, 3.16, .065], Array.from({ length: 15 }, (_, i) => [1.34 + i * .15, 1.83, -2.29]), false);
 
-  box(group.interior, black, [2.38, .085, .96], [-1.97, .256, .85]);
-  box(group.interior, stone, [2.52, .92, 1.04], [-1.97, .747, .85]);
-  box(group.interior, stone, [2.57, .062, 1.084], [-1.97, 1.23, .85]);
+  const reception = zone(group.interior, 'reception-counter', [-1.97, .215, .85]);
+  box(reception, black, [2.38, .085, .96], [0, .041, 0]);
+  box(reception, stone, [2.52, .92, 1.04], [0, .532, 0]);
+  box(reception, stone, [2.57, .062, 1.084], [0, 1.015, 0]);
+  box(reception, graphite, [2.20, .67, .025], [0, .52, .528], false);
+  boxInstances(reception, oak, [.048, .65, .055], Array.from({ length: 18 }, (_, i) => [-1.02 + i * .12, .52, .56]), false);
+  box(reception, bronze, [2.20, .034, .043], [0, .86, .568], false);
+  box(reception, graphite, [.53, .035, .28], [.72, 1.064, .03], false);
+  box(reception, black, [.49, .025, .25], [.72, 1.09, .02], false).rotation.x = -.12;
   [-2.05, -1.20].forEach((x) => {
     cylinder(group.interior, oak, [.15, .27], .57, [x, .51, 1.91]);
     cylinder(group.interior, stone, [.30, .19], .095, [x, .837, 1.91]);
   });
+
+  const shelving = zone(group.interior, 'product-display', [-3.13, .215, -2.12]);
+  box(shelving, oak, [.92, 2.28, .065], [0, 1.14, -.24]);
+  boxInstances(shelving, graphite, [.065, 2.29, .52], [-.46, .46].map((x) => [x, 1.145, 0]));
+  const shelves = [.10, .75, 1.40, 2.27];
+  boxInstances(shelving, graphite, [.93, .055, .52], shelves.map((y) => [0, y, 0]));
+  [.13, .78, 1.43].forEach((y, index) => {
+    const sample = index === 1 ? lavender : stone;
+    box(shelving, sample, [.22, .31, .20], [-.19, y + .155, .04]);
+    cylinder(shelving, bronze, [.075, .092], .24, [.19, y + .12, .025], false);
+  });
+  box(group.interior, oak, [2.0, .51, .63], [-1.40, .528, -2.028]);
+  box(group.interior, stone, [2.06, .055, .68], [-1.40, .81, -2.028]);
+  boxInstances(group.interior, graphite, [.026, .43, .018], [-1.92, -1.40, -.88].map((x) => [x, .529, -1.705]), false);
+
+  const meeting = zone(group.interior, 'meeting-area', [2.10, .215, .25]);
+  box(meeting, rug, [2.80, .018, 2.51], [0, .012, .11], false);
+  cylinder(meeting, bronze, [.10, .23], .73, [0, .382, 0]);
+  cylinder(meeting, oak, [.53, .53], .075, [0, .792, 0]);
+  cylinder(meeting, stone, [.063, .087], .13, [0, .895, 0], false);
+  const chairs = [[-.86, .06, -Math.PI / 2], [.86, .06, Math.PI / 2], [0, .96, 0]];
+  chairs.forEach(([x, z, angle]) => {
+    const chair = zone(meeting, 'chair', [x, 0, z]);
+    chair.rotation.y = angle;
+    box(chair, upholstery, [.54, .13, .50], [0, .438, 0]);
+    box(chair, upholstery, [.54, .38, .115], [0, .658, .22]).rotation.x = -.10;
+    const feet = [-.19, .19].flatMap((x) => [-.18, .18].map((z) => [x, .19, z]));
+    boxInstances(chair, bronze, [.031, .38, .031], feet, false);
+  });
+
+  const kiosk = zone(group.interior, 'interactive-kiosk', [3.55, .215, 1.75]);
+  kiosk.rotation.y = -.17;
+  box(kiosk, graphite, [.59, .085, .52], [0, .043, 0]);
+  box(kiosk, bronze, [.15, 1.0, .18], [0, .54, 0]);
+  const kioskScreen = zone(kiosk, 'kiosk-screen', [0, 1.12, .04]);
+  kioskScreen.rotation.x = -.15;
+  box(kioskScreen, graphite, [.47, .56, .07], [0, 0, 0]);
+  plane(kioskScreen, display, [.40, .42], [0, -.02, .037]);
 
   function plant(x, z, size, base) {
     box(group.interior, stone, [size * .45, size * .39, size * .45], [x, base + size * .195, z]);
@@ -153,19 +252,30 @@ function makeBooth(scene, onTexture) {
   box(group.details, lime, [.025, 3.365, .024], [4.087, 1.90, 2.66], false);
   box(group.details, lavender, [.034, .043, 4.87], [-3.68, 3.54, -.01], false);
   box(group.details, violet, [7.5, .025, .045], [0, .23, -2.36], false);
+  const overhead = zone(group.details, 'ceiling-lights');
   for (const x of [-2.55, -.85, .85, 2.55]) {
-    for (const z of [-1.2, 1.3]) cylinder(group.details, spot, [.085, .085], .018, [x, 3.626, z]);
+    for (const z of [-1.2, 1.3]) {
+      cylinder(overhead, graphite, [.105, .105], .095, [x, 3.59, z], false);
+      cylinder(overhead, spot, [.081, .081], .018, [x, 3.533, z], false);
+    }
   }
+  box(overhead, graphite, [.095, .04, 2.52], [2.10, 3.63, .05], false);
+  cylinder(overhead, bronze, [.012, .012], .47, [2.10, 3.375, .25], false);
+  cylinder(overhead, graphite, [.24, .60], .09, [2.10, 3.105, .25], false);
+  cylinder(overhead, spot, [.53, .53], .015, [2.10, 3.051, .25], false);
+  const shelfLights = [.70, 1.35, 2.22].map((y) => [-3.13, y + .215, -1.925]);
+  boxInstances(group.details, spot, [.80, .016, .020], shelfLights, false);
 
   box(group.details, black, [2.4, 1.28, .095], [-1.38, 2.26, -2.34]);
-  box(group.details, violet, [2.29, 1.16, .019], [-1.38, 2.26, -2.28], false);
-  box(group.details, stone, [2.60, 1.10, .082], [1.31, 2.26, -2.345]);
+  plane(group.details, display, [2.29, 1.16], [-1.38, 2.26, -2.289]);
+  box(group.details, graphite, [1.35, .82, .081], [2.03, 2.45, -2.211]);
   const loader = new THREE.TextureLoader();
   loader.load(new URL('../assets/mark.webp', import.meta.url).href, (texture) => {
     texture.colorSpace = THREE.SRGBColorSpace;
-    const logo = new THREE.Mesh(new THREE.PlaneGeometry(.69, .69), new THREE.MeshBasicMaterial({ map: texture, transparent: true }));
-    logo.position.set(1.31, 2.26, -2.289);
-    group.details.add(logo);
+    const logo = new THREE.MeshBasicMaterial({ map: texture, transparent: true });
+    plane(group.details, logo, [.54, .54], [2.03, 2.45, -2.161]);
+    box(group.details, graphite, [.49, .49, .018], [-1.97, .75, 1.451], false);
+    plane(group.details, logo, [.33, .33], [-1.97, .75, 1.463]);
     onTexture();
   });
   return group;
@@ -178,6 +288,7 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
   renderer.toneMappingExposure = 1.16;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
   renderer.domElement.setAttribute('aria-hidden', 'true');
   renderer.domElement.style.display = 'block';
 
@@ -188,6 +299,7 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
   const pointerGoal = new THREE.Vector2();
   const booth = makeBooth(scene, requestRender);
   const canopy = booth.frame.getObjectByName('canopy');
+  const ceilingLights = booth.details.getObjectByName('ceiling-lights');
   let view = 'perspective';
   const grid = new THREE.GridHelper(18, 36, 0x8f79ab, 0x4c3b62);
   grid.material.transparent = true;
@@ -229,6 +341,8 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
   let visible = !assembly;
   let lost = false;
   let lastTime = 0;
+  let shadowProgress = -1;
+  let shadowView;
   host.append(renderer.domElement);
 
   function resize() {
@@ -257,7 +371,7 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
     const blend = 1 - Math.exp(-elapsed / 82);
     lastTime = now;
     progress = Math.abs(progressGoal - progress) < .001 ? progressGoal : MathUtils.lerp(progress, progressGoal, blend);
-    pointer.lerp(pointerGoal, blend);
+    if (view === 'perspective') pointer.lerp(pointerGoal, blend);
     const finish = MathUtils.smoothstep(progress, .73, 1);
     Object.entries(stages).forEach(([name, range]) => {
       const amount = MathUtils.smoothstep(progress, ...range);
@@ -272,6 +386,7 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
     warm.intensity = light * 18;
 
     canopy.visible = view !== 'top';
+    ceilingLights.visible = canopy.visible;
     if (view === 'top') camera.position.set(0, target.y + 16, .001);
     else if (view === 'front') camera.position.set(0, target.y, 16);
     else if (view === 'side') camera.position.set(16, target.y, 0);
@@ -281,8 +396,14 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
       camera.position.set(Math.sin(azimuth) * 16, target.y + Math.sin(pitch) * 16, Math.cos(azimuth) * 16);
     }
     camera.lookAt(target);
+    if (shadowProgress !== progress || shadowView !== view) {
+      renderer.shadowMap.needsUpdate = true;
+      shadowProgress = progress;
+      shadowView = view;
+    }
     renderer.render(scene, camera);
-    if (progress !== progressGoal || pointer.distanceToSquared(pointerGoal) > .00001) requestRender();
+    const movingCamera = view === 'perspective' && pointer.distanceToSquared(pointerGoal) > .00001;
+    if (progress !== progressGoal || movingCamera) requestRender();
     else lastTime = 0;
   }
 
@@ -305,7 +426,7 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
     },
     setPointer(x, y) {
       pointerGoal.set(x, y);
-      requestRender();
+      if (view === 'perspective') requestRender();
     },
     setView(value) {
       view = value;
