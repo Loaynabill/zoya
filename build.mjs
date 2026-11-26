@@ -22,6 +22,7 @@ const icons = {
   wall: '<path d="M3 5h18v14H3zM3 12h18M8 5v7m8 0v7"/>',
   spark: '<path d="m12 3 2 7 7 2-7 2-2 7-2-7-7-2 7-2 2-7Z"/>',
   scale: '<circle cx="8" cy="6" r="2"/><path d="M5 20v-5H4v-3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3h-1v5m5-15h4v15h-4m0-10h2m-2 5h2"/>',
+  layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-7 0v11"/>',
 };
 
 const icon = (name) => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
@@ -30,6 +31,7 @@ const serialize = (object) => JSON.stringify(object).replace(/</g, '\\u003c');
 
 const navigation = ['how-it-works', 'design-methods', 'our-work', 'pricing'];
 const methods = ['components', 'smart', 'studio', 'templates'];
+const methodIcons = ['layers', 'spark', 'cube', 'layout'];
 const catalogIcons = ['seat', 'screen', 'light', 'sign', 'frame', 'wall', 'layers', 'spark', 'scale'];
 const views = ['perspective', 'front', 'side', 'top'];
 
@@ -63,7 +65,18 @@ function renderPage(lang, local, assetBase) {
     heroCategories: local.catalog.slice(0, 5).map(category).join(''),
     comparison: local.comparison.map(([title, ...points], index) => `<article class="comparison-card${index === 1 ? ' comparison-zoya' : ''}"><h3>${escape(title)}</h3><ul>${points.map((point) => `<li>${index === 1 ? icon('check') : ''}<span>${escape(point)}</span></li>`).join('')}</ul></article>`).join(''),
     steps: local.steps.map(([title, text, stage], i) => `<li data-stage="${escape(stage)}"><span class="step-number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${escape(title)}</h3><p>${escape(text)}</p></div></li>`).join(''),
-    methods: local.methods.map(([title, text, audience], i) => `<article class="method-card"><div class="method-image"><img src="${asset(`method-${methods[i]}.webp`)}" alt="" width="680" height="424" loading="lazy" decoding="async"></div><div class="method-copy"><div class="method-heading"><h3>${escape(title)}</h3>${i === 0 ? `<span class="method-recommended">${escape(local.recommended)}</span>` : ''}</div><p>${escape(text)}</p><p class="method-audience">${escape(audience)}</p></div></article>`).join(''),
+    methods: local.methods.map(([title, text, audience], i) => {
+      const method = methods[i];
+      const badge = i === 0 ? `<span class="method-recommended">${escape(local.recommended)}</span>` : '';
+      return `<article class="method-card" data-method="${method}">
+          <div class="method-image">
+            <img src="${asset(`method-${method}.webp`)}" alt="" width="680" height="424" loading="lazy" decoding="async">
+            <span class="method-symbol">${icon(methodIcons[i])}</span>${badge}
+          </div>
+          <div class="method-copy"><h3>${escape(title)}</h3><p>${escape(text)}</p></div>
+          <p class="method-audience">${escape(audience)}</p>
+        </article>`;
+    }).join('\n        '),
     views: local.views.map((label, index) => `<button type="button" data-camera="${views[index]}" aria-pressed="${index === 0}">${escape(label)}</button>`).join(''),
     previewFeatures: local.previewFeatures.map((label) => `<li>${icon('check')}<span>${escape(label)}</span></li>`).join(''),
     projects: photos.map((project) => {

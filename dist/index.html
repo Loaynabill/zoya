@@ -60,8 +60,7 @@
         <figure class="hero-visual" data-booth-view data-desktop-only>
           <div class="hero-grid" aria-hidden="true"></div>
           <picture class="hero-poster">
-            <source media="(max-width: 620px)" srcset="./assets/work/coffee-cover-small.webp">
-            <img src="./assets/work/coffee-cover.webp" width="960" height="672" fetchpriority="high" alt="جناح باللونين الأسود والذهبي مع مكتب استقبال">
+            <img src="./assets/work/coffee-cover.webp" srcset="./assets/work/coffee-cover-small.webp 560w, ./assets/work/coffee-cover.webp 960w" sizes="(max-width: 720px) 91vw, (max-width: 840px) 660px, (max-width: 1440px) 36vw, 520px" width="960" height="672" fetchpriority="high" alt="جناح باللونين الأسود والذهبي مع مكتب استقبال">
           </picture>
           <div class="hero-canvas" data-booth-canvas aria-hidden="true"></div>
           <figcaption class="visual-caption"><span data-view-caption data-model="نموذج توضيحي للجناح">المعرض الدولي للقهوة والشوكولاتة</span><button class="view-toggle" type="button" hidden data-view-toggle data-live="استكشف المجسّم" data-static="عرض صورة الجناح">استكشف المجسّم</button></figcaption>
@@ -108,7 +107,38 @@
             <button type="button" class="icon-control" data-method-next aria-controls="method-track" aria-label="طريقة التصميم التالية"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
           </div>
         </div>
-        <div class="method-track" id="method-track" tabindex="0" aria-label="طرق التصميم"><article class="method-card"><div class="method-image"><img src="./assets/method-components.webp" alt="" width="680" height="424" loading="lazy" decoding="async"></div><div class="method-copy"><div class="method-heading"><h3>المكونات</h3><span class="method-recommended">موصى به</span></div><p>اختر قطعًا جاهزة من كتالوج زويا ورتّبها في جناحك.</p><p class="method-audience">لمن يريد التحكم الكامل في التصميم.</p></div></article><article class="method-card"><div class="method-image"><img src="./assets/method-smart.webp" alt="" width="680" height="424" loading="lazy" decoding="async"></div><div class="method-copy"><div class="method-heading"><h3>التصميم الذكي</h3></div><p>صف فكرتك ودع المساعد الذكي يرتّبها باستخدام قطع الكتالوج.</p><p class="method-audience">لمن يريد الوصول إلى تصميم أولي بسرعة.</p></div></article><article class="method-card"><div class="method-image"><img src="./assets/method-studio.webp" alt="" width="680" height="424" loading="lazy" decoding="async"></div><div class="method-copy"><div class="method-heading"><h3>استوديو 3D</h3></div><p>اختر النمط الذي يناسبك وأنشئ قطعًا جديدة خارج الكتالوج.</p><p class="method-audience">لمن يريد تصميمًا بقطع مخصّصة.</p></div></article><article class="method-card"><div class="method-image"><img src="./assets/method-templates.webp" alt="" width="680" height="424" loading="lazy" decoding="async"></div><div class="method-copy"><div class="method-heading"><h3>القوالب</h3></div><p>ابدأ من تصميم جاهز وعدّله ليناسب فعاليتك.</p><p class="method-audience">لمن يريد نقطة بداية قابلة للتعديل.</p></div></article></div>
+        <div class="method-track" id="method-track" tabindex="0" aria-label="طرق التصميم"><article class="method-card" data-method="components">
+          <div class="method-image">
+            <img src="./assets/method-components.webp" alt="" width="680" height="424" loading="lazy" decoding="async">
+            <span class="method-symbol"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/></svg></span><span class="method-recommended">موصى به</span>
+          </div>
+          <div class="method-copy"><h3>المكونات</h3><p>اختر قطعًا جاهزة من كتالوج زويا ورتّبها في جناحك.</p></div>
+          <p class="method-audience">لمن يريد التحكم الكامل في التصميم.</p>
+        </article>
+        <article class="method-card" data-method="smart">
+          <div class="method-image">
+            <img src="./assets/method-smart.webp" alt="" width="680" height="424" loading="lazy" decoding="async">
+            <span class="method-symbol"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2 7 7 2-7 2-2 7-2-7-7-2 7-2 2-7Z"/></svg></span>
+          </div>
+          <div class="method-copy"><h3>التصميم الذكي</h3><p>صف فكرتك ودع المساعد الذكي يرتّبها باستخدام قطع الكتالوج.</p></div>
+          <p class="method-audience">لمن يريد الوصول إلى تصميم أولي بسرعة.</p>
+        </article>
+        <article class="method-card" data-method="studio">
+          <div class="method-image">
+            <img src="./assets/method-studio.webp" alt="" width="680" height="424" loading="lazy" decoding="async">
+            <span class="method-symbol"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm-8 4.5 8 4.5 8-4.5M12 12v9"/></svg></span>
+          </div>
+          <div class="method-copy"><h3>استوديو 3D</h3><p>اختر النمط الذي يناسبك وأنشئ قطعًا جديدة خارج الكتالوج.</p></div>
+          <p class="method-audience">لمن يريد تصميمًا بقطع مخصّصة.</p>
+        </article>
+        <article class="method-card" data-method="templates">
+          <div class="method-image">
+            <img src="./assets/method-templates.webp" alt="" width="680" height="424" loading="lazy" decoding="async">
+            <span class="method-symbol"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-7 0v11"/></svg></span>
+          </div>
+          <div class="method-copy"><h3>القوالب</h3><p>ابدأ من تصميم جاهز وعدّله ليناسب فعاليتك.</p></div>
+          <p class="method-audience">لمن يريد نقطة بداية قابلة للتعديل.</p>
+        </article></div>
       </div>
     </section>
 

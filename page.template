@@ -60,8 +60,7 @@
         <figure class="hero-visual" data-booth-view data-desktop-only>
           <div class="hero-grid" aria-hidden="true"></div>
           <picture class="hero-poster">
-            <source media="(max-width: 620px)" srcset="{{assetBase}}assets/work/coffee-cover-small.webp">
-            <img src="{{assetBase}}assets/work/coffee-cover.webp" width="960" height="672" fetchpriority="high" alt="{{heroAlt}}">
+            <img src="{{assetBase}}assets/work/coffee-cover.webp" srcset="{{assetBase}}assets/work/coffee-cover-small.webp 560w, {{assetBase}}assets/work/coffee-cover.webp 960w" sizes="(max-width: 720px) 91vw, (max-width: 840px) 660px, (max-width: 1440px) 36vw, 520px" width="960" height="672" fetchpriority="high" alt="{{heroAlt}}">
           </picture>
           <div class="hero-canvas" data-booth-canvas aria-hidden="true"></div>
           <figcaption class="visual-caption"><span data-view-caption data-model="{{concept}}">{{heroCaption}}</span><button class="view-toggle" type="button" hidden data-view-toggle data-live="{{liveView}}" data-static="{{viewPhoto}}">{{liveView}}</button></figcaption>
