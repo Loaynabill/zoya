@@ -90,7 +90,16 @@ function renderPage(lang, local, assetBase) {
     formula: local.formula.map((label) => `<span>${escape(label)}</span>`).join('<span aria-label="×" class="multiply">×</span>'),
     charges: local.charges.map((label) => `<li>${escape(label)}</li>`).join(''),
     priceOptions: local.priceOptions.map(([id, title, description]) => `<article class="price-option" data-reveal><h3>${escape(title)}</h3><p>${escape(description)}</p><a class="button button-outline" href="${escape(config.portalUrl)}" data-portal="pricing_${id}">${escape(local.cta)}</a></article>`).join(''),
-    orders: local.orders.map(([title, description, outcome]) => `<li><h3>${escape(title)}</h3><p>${escape(description)}</p><div class="order-outcome"><span>${escape(local.orderOutcome)}</span><strong>${escape(outcome)}</strong></div></li>`).join(''),
+    orders: local.orders.map(([title, description, outcome], index) => `<li class="order-step">
+            <details class="order-details">
+              <summary class="order-summary">
+                <span class="order-marker" aria-hidden="true">${String(index + 1).padStart(2, '0')}</span>
+                <span class="order-step-copy"><strong>${escape(title)}</strong><span>${escape(description)}</span></span>
+                <span class="order-disclosure" aria-hidden="true"></span>
+              </summary>
+              <div class="order-outcome"><span>${escape(local.orderOutcome)}</span><strong>${escape(outcome)}</strong></div>
+            </details>
+          </li>`).join('\n          '),
     faq: local.faq.map(([question, answer]) => faq(question, escape(answer))).join('') + faq(local.previousWorkQuestion, `${escape(local.previousWorkAnswer)} <a href="#our-work">${escape(local.seeWork)}</a>`),
   };
 

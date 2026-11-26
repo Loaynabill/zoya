@@ -133,7 +133,7 @@
     <section class="section orders" id="order-process" aria-labelledby="orders-title">
       <div class="shell">
         <div class="split-intro" data-reveal><div><p class="eyebrow">{{ordersLabel}}</p><h2 id="orders-title">{{ordersTitle}}</h2></div><p class="lead">{{ordersDescription}}</p></div>
-        <ol class="order-track">{{orders}}</ol>
+        <ol class="order-track" data-order-track>{{orders}}</ol>
         <p class="order-note">{{check}} {{orderNote}}</p>
       </div>
     </section>

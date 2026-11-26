@@ -85,6 +85,55 @@ function setupMethods() {
   update();
 }
 
+function setupOrderTrack() {
+  const track = document.querySelector('[data-order-track]');
+  const steps = [...track.children];
+  const details = steps.map((step) => step.querySelector('details'));
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  let selected = null;
+  let hovered = null;
+
+  function update() {
+    const active = hovered ?? selected;
+    details.forEach((disclosure, index) => {
+      disclosure.open = index === active;
+      steps[index].classList.toggle('is-passed', active !== null && index < active);
+    });
+  }
+
+  steps.forEach((step, index) => {
+    step.addEventListener('pointerenter', (event) => {
+      if (!hover.matches || event.pointerType !== 'mouse') return;
+      hovered = index;
+      update();
+    });
+    step.addEventListener('pointerleave', () => {
+      if (hovered !== index) return;
+      hovered = null;
+      update();
+    });
+    details[index].querySelector('summary').addEventListener('click', (event) => {
+      event.preventDefault();
+      if (event.detail === 0) hovered = null;
+      selected = selected === index ? null : index;
+      update();
+    });
+  });
+
+  hover.addEventListener('change', () => {
+    hovered = null;
+    update();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const inside = track.contains(event.target);
+    if (hovered === null && (selected === null || !inside)) return;
+    if (inside) event.preventDefault();
+    selected = hovered = null;
+    update();
+  });
+}
+
 function setupGallery() {
   const dialog = document.querySelector('[data-gallery]');
   if (typeof dialog.showModal !== 'function') return;
@@ -147,5 +196,6 @@ function setupGallery() {
 setupHeader();
 setupPortalLinks();
 setupMethods();
+setupOrderTrack();
 setupGallery();
 setupMotion(reduced);
