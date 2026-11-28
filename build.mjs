@@ -34,6 +34,18 @@ const methods = ['components', 'smart', 'studio', 'templates'];
 const methodIcons = ['layers', 'spark', 'cube', 'layout'];
 const catalogIcons = ['seat', 'screen', 'light', 'sign', 'frame', 'wall', 'layers', 'spark', 'scale'];
 const views = ['perspective', 'front', 'side', 'top'];
+const clientLogos = [
+  ['sa-01.png', 'Creatives'], ['sa-02.png', 'National eLearning Center'], ['sa-03.png', 'Hyundai'], ['sa-04.png', 'Ministry of Human Resources and Social Development'],
+  ['sa-05.png', 'IPA Business Center'], ['sa-06.png', 'Academy for Developing Administrative Leaders'], ['sa-07.png', 'Jouf University'], ['sa-08.png', 'King Salman Global Academy for Arabic Language'],
+  ['sa-09.png', 'Jazan Principality'], ['sa-10.png', 'King Abdulaziz University'], ['sa-11.png', 'Hail Principality'], ['sa-12.png', 'King Saud University'],
+  ['int-01.png', 'Bovet 1822'], ['int-02.png', 'Ex Nihilo Paris'], ['int-03.png', 'Qatar Social Work'], ['int-04.png', 'VCUarts Qatar'],
+  ['int-05.png', 'Rule Fragrances'], ['int-06.png', 'Pasabahce'], ['int-07.png', 'Al Furqan'], ['int-08.png', 'Qatar University'],
+  ['int-09.png', 'Doha Festival City'], ['int-10.png', 'Parfums de Marly'], ['int-11.png', 'Wafra Trade'], ['int-12.png', 'Toys 4 Me'],
+  ['int-13.png', 'Louis Moinet'], ['int-14.png', 'Rolls-Royce'], ['int-15.png', 'M7'], ['int-16.png', 'Salling Group'],
+  ['int-17.png', 'Secret Notes'], ['int-18.png', 'Qatar Central Bank'], ['int-19.png', 'Qatar Investment Authority'], ['int-20.png', 'Blue Salon'],
+  ['int-21.png', 'Simit Sarayi'], ['int-22.png', 'Moja'], ['int-23.png', 'Ministry of Education Qatar'], ['int-24.png', 'La Maison Martinez'],
+  ['int-25.png', 'Alfa Romeo'], ['int-26.png', 'Godiva'],
+];
 
 function renderPage(lang, local, assetBase) {
   const rtl = local.direction === 'rtl';
@@ -52,6 +64,8 @@ function renderPage(lang, local, assetBase) {
   const fields = {
     ...Object.fromEntries(Object.entries(local).filter(([, value]) => typeof value === 'string').map(([key, value]) => [key, escape(value)])),
     lang, assetBase, year: new Date().getUTCFullYear(), origin: escape(origin), canonical: escape(`${origin}/${lang}/`), portal: escape(config.portalUrl),
+    fontFile: rtl ? 'the-year-of-handicrafts-regular.otf' : 'roboto.woff2',
+    fontMime: rtl ? 'font/otf' : 'font/woff2',
     otherLang, other: `${assetBase}${otherLang}/index.html`,
     check: icon('check'), sun: icon('sun'), close: icon('close'),
     chevronPrev: icon(rtl ? 'right' : 'left'), chevronNext: icon(rtl ? 'left' : 'right'),
@@ -85,11 +99,13 @@ function renderPage(lang, local, assetBase) {
       return `<article class="work-card" data-reveal><a href="${project.photos[0].src}" data-project="${project.id}"><div class="work-image"><img src="${cover}" srcset="${small} 560w, ${cover} 960w" sizes="(max-width: 620px) 92vw, (max-width: 840px) 45vw, 31vw" alt="${escape(project.photos[0].alt)}" width="960" height="672" loading="lazy" decoding="async"><span class="work-details" aria-hidden="true">${escape(local.workDetails)}</span></div><div class="work-copy"><div><p>${escape(project.category)}</p><h3>${escape(project.title)}</h3></div><span class="work-open">${icon('expand')}</span></div></a></article>`;
     }).join(''),
     photos: serialize(photos),
+    clientsRow1: clientLogos.slice(0, 19).map(([file, name]) => `<div class="marquee-logo"><img src="${asset(`clients/${file}`)}" alt="${escape(name)}" loading="lazy" decoding="async"></div>`).join(''),
+    clientsRow2: clientLogos.slice(19).map(([file, name]) => `<div class="marquee-logo"><img src="${asset(`clients/${file}`)}" alt="${escape(name)}" loading="lazy" decoding="async"></div>`).join(''),
     catalog: local.catalog.map(category).join(''),
     whyReasons: local.whyReasons.map(([title, description], i) => `<li>${icon(['layers', 'cube', 'receipt', 'check'][i])}<div><h3>${escape(title)}</h3><p>${escape(description)}</p></div></li>`).join(''),
     formula: local.formula.map((label) => `<span>${escape(label)}</span>`).join('<span aria-label="×" class="multiply">×</span>'),
     charges: local.charges.map((label) => `<li>${escape(label)}</li>`).join(''),
-    priceOptions: local.priceOptions.map(([id, title, description]) => `<article class="price-option" data-reveal><h3>${escape(title)}</h3><p>${escape(description)}</p><a class="button button-outline" href="${escape(config.portalUrl)}" data-portal="pricing_${id}">${escape(local.cta)}</a></article>`).join(''),
+    priceOptions: local.priceOptions.map(([id, title, description]) => `<article class="price-option" data-reveal><h3>${escape(title)}</h3><p>${escape(description)}</p><a class="button" href="${escape(config.portalUrl)}" data-portal="pricing_${id}" data-magnetic>${escape(local.cta)}</a></article>`).join(''),
     orders: local.orders.map(([title, description, outcome], index) => `<li class="order-step">
             <details class="order-details">
               <summary class="order-summary">

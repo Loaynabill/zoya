@@ -7,9 +7,17 @@ function setupBoothView(figure, { reduced, finePointer, wide, supportsWebGL, loa
   const caption = figure.querySelector('[data-view-caption]');
   const stillCaption = caption?.textContent;
   const controls = figure.querySelector('[data-view-controls]');
+  const alwaysLive = figure.hasAttribute('data-always-live');
+  const autoRotate = figure.hasAttribute('data-auto-rotate');
+  const canvas = figure.querySelector('[data-booth-canvas]');
   let scene;
+  let loading = false;
   let failed = false;
   let inView = true;
+  let dragging = false;
+  let dragPointerId = null;
+  let lastX = 0;
+  let lastY = 0;
 
   const isLive = () => figure.classList.contains('is-live');
   const isAvailable = () => supportsWebGL && !failed && !reduced.matches && (wide.matches || !figure.hasAttribute('data-desktop-only'));
@@ -17,35 +25,51 @@ function setupBoothView(figure, { reduced, finePointer, wide, supportsWebGL, loa
 
   function showLive(live) {
     figure.classList.toggle('is-live', live);
-    toggle.textContent = live ? toggle.dataset.static : toggle.dataset.live;
-    if (caption) caption.textContent = live ? caption.dataset.model : stillCaption;
+    if (toggle) toggle.textContent = live ? toggle.dataset.static : toggle.dataset.live;
+    if (caption) caption.textContent = live ? (caption.dataset.model || stillCaption) : stillCaption;
     if (controls) controls.hidden = !live;
     updateVisibility();
   }
 
-  toggle.addEventListener('click', async () => {
-    if (isLive()) {
-      showLive(false);
-      return;
+  async function startLive() {
+    if (loading || failed || !isAvailable()) return;
+    loading = true;
+    if (toggle) {
+      toggle.disabled = true;
+      toggle.setAttribute('aria-busy', 'true');
     }
-    toggle.disabled = true;
-    toggle.setAttribute('aria-busy', 'true');
     try {
       if (!scene) {
         const { createBoothScene } = await loadScene();
         if (!isAvailable()) return;
         scene = createBoothScene(figure.querySelector('[data-booth-canvas]'), {
-          onLoss: () => { failed = true; showLive(false); toggle.hidden = true; },
+          autoRotate,
+          onLoss: () => {
+            failed = true;
+            showLive(false);
+            if (toggle) toggle.hidden = true;
+          },
         });
       }
       if (isAvailable()) showLive(true);
     } catch {
       failed = true;
-      toggle.hidden = true;
+      if (toggle) toggle.hidden = true;
     } finally {
-      toggle.disabled = false;
-      toggle.removeAttribute('aria-busy');
+      loading = false;
+      if (toggle) {
+        toggle.disabled = false;
+        toggle.removeAttribute('aria-busy');
+      }
     }
+  }
+
+  toggle?.addEventListener('click', () => {
+    if (isLive()) {
+      showLive(false);
+      return;
+    }
+    startLive();
   });
 
   controls?.addEventListener('click', (event) => {
@@ -55,8 +79,11 @@ function setupBoothView(figure, { reduced, finePointer, wide, supportsWebGL, loa
     controls.querySelectorAll('[data-camera]').forEach((button) => button.setAttribute('aria-pressed', String(button === selected)));
   });
 
+  figure.addEventListener('pointerenter', () => {
+    scene?.setHovered(true);
+  }, { passive: true });
   figure.addEventListener('pointermove', (event) => {
-    if (reduced.matches || !finePointer.matches) return;
+    if (dragging || reduced.matches || !finePointer.matches) return;
     const bounds = figure.getBoundingClientRect();
     const x = clamp((event.clientX - bounds.left) / bounds.width * 2 - 1, -1, 1);
     const y = clamp((event.clientY - bounds.top) / bounds.height * 2 - 1, -1, 1);
@@ -65,10 +92,40 @@ function setupBoothView(figure, { reduced, finePointer, wide, supportsWebGL, loa
     figure.style.setProperty('--hero-y', `${y * 4}px`);
   }, { passive: true });
   figure.addEventListener('pointerleave', () => {
+    if (!dragging) scene?.setHovered(false);
     scene?.setPointer(0, 0);
     figure.style.removeProperty('--hero-x');
     figure.style.removeProperty('--hero-y');
   });
+
+  if (autoRotate && canvas) {
+    canvas.addEventListener('pointerdown', (event) => {
+      if (!isLive() || !scene) return;
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      dragging = true;
+      dragPointerId = event.pointerId;
+      lastX = event.clientX;
+      lastY = event.clientY;
+      figure.classList.add('is-dragging');
+      scene.setHovered(true);
+      try { canvas.setPointerCapture(event.pointerId); } catch { /* Ignore capture errors. */ }
+    });
+    canvas.addEventListener('pointermove', (event) => {
+      if (!dragging || event.pointerId !== dragPointerId) return;
+      scene?.orbitBy(event.clientX - lastX, event.clientY - lastY);
+      lastX = event.clientX;
+      lastY = event.clientY;
+    }, { passive: true });
+    const stopDrag = (event) => {
+      if (!dragging || event.pointerId !== dragPointerId) return;
+      dragging = false;
+      dragPointerId = null;
+      figure.classList.remove('is-dragging');
+      if (event.pointerType !== 'mouse') scene?.setHovered(false);
+    };
+    canvas.addEventListener('pointerup', stopDrag);
+    canvas.addEventListener('pointercancel', stopDrag);
+  }
 
   if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
@@ -77,8 +134,14 @@ function setupBoothView(figure, { reduced, finePointer, wide, supportsWebGL, loa
 
   return {
     sync() {
-      toggle.hidden = !isAvailable();
-      if (toggle.hidden) showLive(false);
+      if (toggle) {
+        toggle.hidden = !isAvailable();
+        if (toggle.hidden) showLive(false);
+      }
+      if (alwaysLive) {
+        if (isAvailable()) startLive();
+        else showLive(false);
+      }
     },
     updateVisibility,
   };
@@ -97,7 +160,6 @@ export function setupMotion(reduced) {
   const gallery = [...document.querySelectorAll('.work-card')];
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const wide = matchMedia('(min-width: 900px)');
-  const desktop = matchMedia('(min-width: 900px) and (min-height: 700px)');
   const supportsWebGL = typeof WebGL2RenderingContext !== 'undefined';
   let sceneModule;
   let assemblyScene;
@@ -116,11 +178,11 @@ export function setupMotion(reduced) {
   const boothViews = [...document.querySelectorAll('[data-booth-view]')].map((figure) => setupBoothView(figure, { reduced, finePointer, wide, supportsWebGL, loadScene }));
 
   async function prepareAssembly() {
-    if (!processNear || !desktop.matches || reduced.matches || !supportsWebGL || assemblyScene || assemblyPending || assemblyFailed) return;
+    if (!processNear || reduced.matches || !supportsWebGL || assemblyScene || assemblyPending || assemblyFailed) return;
     assemblyPending = true;
     try {
       const { createBoothScene } = await loadScene();
-      if (reduced.matches || !desktop.matches) return;
+      if (reduced.matches) return;
       assemblyScene = createBoothScene(assembly.querySelector('[data-assembly-canvas]'), {
         assembly: true,
         onLoss: () => {
@@ -179,7 +241,7 @@ export function setupMotion(reduced) {
   }
 
   function syncMotion() {
-    const pinned = desktop.matches && !reduced.matches;
+    const pinned = !reduced.matches;
     process.classList.toggle('is-pinned', pinned);
     if (!pinned) {
       meter.style.transform = '';
@@ -246,7 +308,7 @@ export function setupMotion(reduced) {
     button.addEventListener('pointerleave', () => { button.style.translate = ''; });
   });
 
-  [desktop, wide, finePointer, reduced].forEach((query) => query.addEventListener('change', syncMotion));
+  [wide, finePointer, reduced].forEach((query) => query.addEventListener('change', syncMotion));
   window.addEventListener('resize', queueUpdate, { passive: true });
   window.addEventListener('scroll', queueUpdate, { passive: true });
   document.addEventListener('visibilitychange', () => {

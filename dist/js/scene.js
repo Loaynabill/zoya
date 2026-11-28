@@ -281,7 +281,7 @@ function makeBooth(scene, onTexture) {
   return group;
 }
 
-export function createBoothScene(host, { assembly = false, onLoss } = {}) {
+export function createBoothScene(host, { assembly = false, autoRotate = false, onLoss } = {}) {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -341,6 +341,9 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
   let visible = !assembly;
   let lost = false;
   let lastTime = 0;
+  let spin = 0;
+  let pitchOffset = 0;
+  let hovered = false;
   let shadowProgress = -1;
   let shadowView;
   host.append(renderer.domElement);
@@ -372,6 +375,7 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
     lastTime = now;
     progress = Math.abs(progressGoal - progress) < .001 ? progressGoal : MathUtils.lerp(progress, progressGoal, blend);
     if (view === 'perspective') pointer.lerp(pointerGoal, blend);
+    if (autoRotate && view === 'perspective' && !hovered) spin = (spin + elapsed * .00028) % (Math.PI * 2);
     const finish = MathUtils.smoothstep(progress, .73, 1);
     Object.entries(stages).forEach(([name, range]) => {
       const amount = MathUtils.smoothstep(progress, ...range);
@@ -391,8 +395,8 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
     else if (view === 'front') camera.position.set(0, target.y, 16);
     else if (view === 'side') camera.position.set(16, target.y, 0);
     else {
-      const azimuth = (assembly ? MathUtils.lerp(.65, .39, finish) : .40) + pointer.x * .075;
-      const pitch = (assembly ? MathUtils.lerp(.51, .32, finish) : .25) + pointer.y * .048;
+      const azimuth = (assembly ? MathUtils.lerp(.65, .39, finish) : .40 + spin) + pointer.x * .075;
+      const pitch = MathUtils.clamp((assembly ? MathUtils.lerp(.51, .32, finish) : .25 + pitchOffset) + pointer.y * .048, .08, 1.05);
       camera.position.set(Math.sin(azimuth) * 16, target.y + Math.sin(pitch) * 16, Math.cos(azimuth) * 16);
     }
     camera.lookAt(target);
@@ -403,7 +407,8 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
     }
     renderer.render(scene, camera);
     const movingCamera = view === 'perspective' && pointer.distanceToSquared(pointerGoal) > .00001;
-    if (progress !== progressGoal || movingCamera) requestRender();
+    const spinning = autoRotate && view === 'perspective' && !hovered;
+    if (progress !== progressGoal || movingCamera || spinning) requestRender();
     else lastTime = 0;
   }
 
@@ -430,6 +435,17 @@ export function createBoothScene(host, { assembly = false, onLoss } = {}) {
     },
     setView(value) {
       view = value;
+      requestRender();
+    },
+    setHovered(value) {
+      if (hovered === value) return;
+      hovered = value;
+      if (!hovered) requestRender();
+    },
+    orbitBy(dx, dy) {
+      if (view !== 'perspective') return;
+      spin = (spin - dx * .008) % (Math.PI * 2);
+      pitchOffset = MathUtils.clamp(pitchOffset + dy * .005, -.17, .75);
       requestRender();
     },
     setVisible(value) {

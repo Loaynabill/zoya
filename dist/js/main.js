@@ -18,8 +18,8 @@ function setupHeader() {
     themeColor.content = mode === 'light' ? '#faf8fd' : '#100a1c';
   }
 
-  try { applyTheme(localStorage.getItem('zoya-theme') === 'light' ? 'light' : 'dark'); } catch { applyTheme('dark'); }
-  theme.hidden = false;
+  applyTheme('dark');
+  theme.hidden = true;
   theme.addEventListener('click', () => {
     const mode = root.dataset.theme === 'light' ? 'dark' : 'light';
     applyTheme(mode);

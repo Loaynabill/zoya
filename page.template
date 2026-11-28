@@ -20,7 +20,7 @@
   <link rel="alternate" hreflang="en" href="{{origin}}/en/">
   <link rel="alternate" hreflang="x-default" href="{{origin}}/">
   <link rel="icon" href="{{assetBase}}assets/mark.webp" type="image/webp">
-  <link rel="preload" href="{{assetBase}}assets/{{font}}.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{assetBase}}assets/{{fontFile}}" as="font" type="{{fontMime}}" crossorigin>
   <link rel="stylesheet" href="{{assetBase}}styles.css">
   <script type="application/ld+json">{{schema}}</script>
   <script type="module" src="{{assetBase}}js/main.js"></script>
@@ -57,13 +57,10 @@
           </div>
           <p class="hero-note hero-enter">{{check}} {{paymentNote}}</p>
         </div>
-        <figure class="hero-visual" data-booth-view data-desktop-only>
+        <figure class="hero-visual" data-booth-view data-always-live data-auto-rotate>
           <div class="hero-grid" aria-hidden="true"></div>
-          <picture class="hero-poster">
-            <img src="{{assetBase}}assets/work/coffee-cover.webp" srcset="{{assetBase}}assets/work/coffee-cover-small.webp 560w, {{assetBase}}assets/work/coffee-cover.webp 960w" sizes="(max-width: 620px) calc(91vw + 12px), (max-width: 840px) min(91vw, 660px), (max-width: 1440px) 40vw, 560px" width="960" height="672" fetchpriority="high" alt="{{heroAlt}}">
-          </picture>
           <div class="hero-canvas" data-booth-canvas aria-hidden="true"></div>
-          <figcaption class="visual-caption"><span data-view-caption data-model="{{concept}}">{{heroCaption}}</span><button class="view-toggle" type="button" hidden data-view-toggle data-live="{{liveView}}" data-static="{{viewPhoto}}">{{liveView}}</button></figcaption>
+          <figcaption class="visual-caption"><span data-view-caption>{{concept}}</span></figcaption>
         </figure>
       </div>
     </section>
@@ -146,6 +143,16 @@
     </section>
 
     <aside class="inline-cta work-band" aria-label="{{workBand}}"><div class="shell band-inner"><p>{{workBand}}</p><a class="button" href="{{portal}}" data-portal="after_work" data-magnetic>{{cta}}</a></div></aside>
+
+    <section class="section clients" id="clients" aria-labelledby="clients-title">
+      <div class="shell">
+        <div class="section-intro" data-reveal><p class="eyebrow">{{clientsLabel}}</p><h2 id="clients-title">{{clientsTitle}}</h2><p class="lead">{{clientsDescription}}</p></div>
+      </div>
+      <div class="marquee" dir="ltr">
+        <div class="marquee-row"><div class="marquee-track marquee-track-forward"><div class="marquee-group">{{clientsRow1}}</div><div class="marquee-group" aria-hidden="true">{{clientsRow1}}</div></div></div>
+        <div class="marquee-row"><div class="marquee-track marquee-track-reverse"><div class="marquee-group">{{clientsRow2}}</div><div class="marquee-group" aria-hidden="true">{{clientsRow2}}</div></div></div>
+      </div>
+    </section>
 
     <section class="section catalog" id="catalog" aria-labelledby="catalog-title">
       <div class="shell">
