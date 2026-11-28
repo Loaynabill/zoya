@@ -1,4 +1,4 @@
-.faq { background: var(--surface); border-block: 1px solid var(--line); }
+.faq { background: var(--surface); border-block-end: 1px solid var(--line); }
 .faq-layout { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); align-items: start; }
 .faq-layout > :first-child { position: sticky; inset-block-start: calc(var(--header) + 28px); }
 .faq-list { border-block-start: 1px solid var(--line); }

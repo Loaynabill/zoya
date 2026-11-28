@@ -14,7 +14,7 @@ const origin = config.siteOrigin.replace(/\/$/, '');
 const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const serialize = (object) => JSON.stringify(object).replace(/</g, '\\u003c');
 
-const navigation = ['how-it-works', 'design-methods', 'our-work', 'pricing'];
+const navigation = ['how-it-works', 'our-work', 'design-methods', 'pricing'];
 const methods = ['components', 'smart', 'studio', 'templates'];
 const methodIcons = ['layers', 'spark', 'cube', 'layout'];
 const catalogIcons = ['seat', 'screen', 'light', 'sign', 'frame', 'wall', 'layers', 'spark', 'scale'];

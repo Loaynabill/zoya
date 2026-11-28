@@ -1,4 +1,4 @@
-.work { background: var(--surface); border-block: 1px solid var(--line); }
+.work { background: var(--surface); border-block-end: 1px solid var(--line); }
 .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 18px; margin-block-start: clamp(28px, 4vw, 56px); }
 .work-card { min-width: 0; }
 .work-card a { display: block; text-decoration: none; border-radius: 8px; perspective: 1000px; }

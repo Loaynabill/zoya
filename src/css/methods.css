@@ -1,4 +1,4 @@
-.methods { overflow: clip; }
+.methods { background: var(--surface); border-block-end: 1px solid var(--line); overflow: clip; }
 .carousel-controls { display: flex; gap: 8px; }
 .carousel-controls .icon-control { inline-size: 46px; block-size: 46px; border-radius: 50%; background: var(--raised); }
 .carousel-controls .icon-control:hover:not(:disabled) { background: var(--lime); border-color: var(--lime); color: #17220c; }
@@ -18,9 +18,9 @@
 .method-copy { padding: var(--method-pad); }
 .method-copy h3 { font-size: clamp(1.12rem, 1.55vw, 1.4rem); }
 .method-copy p { color: var(--muted); line-height: 1.62; margin-block-start: 7px; }
-.method-audience { display: flex; align-items: center; min-block-size: 62px; padding: 11px var(--method-pad); border-block-start: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: .89rem; line-height: 1.55; font-weight: 600; }
+.method-audience { display: flex; align-items: center; min-block-size: 62px; padding: 11px var(--method-pad); border-block-start: 1px solid var(--line); background: color-mix(in srgb, var(--page) 55%, var(--surface)); color: var(--text); font-size: .89rem; line-height: 1.55; font-weight: 600; }
 
-.booth-preview { background: var(--surface); border-block: 1px solid var(--line); }
+.booth-preview { background: var(--page); border-block-end: 1px solid var(--line); }
 .preview-layout, .why-layout { display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr); align-items: center; gap: clamp(22px, 6vw, 90px); }
 .preview-visual { overflow: clip; background: #140c24; border: 1px solid #483757; border-radius: 9px; }
 .preview-visual .hero-poster { border-radius: 0; }

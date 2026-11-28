@@ -3,7 +3,7 @@ export const en = {
   title: 'ZOYA Portal | Design Your Exhibition Booth Online',
   description: 'Design your exhibition booth online with ZOYA. Preview it in 3D, review your quotation and submit your request before paying.',
   skip: 'Skip to content', mainNav: 'Main navigation', footerNav: 'Footer navigation',
-  nav: ['How it works', 'Design methods', 'Our booths', 'Pricing'],
+  nav: ['How it works', 'Our booths', 'Design methods', 'Pricing'],
   themeLabel: 'Toggle light theme', menuLabel: 'Toggle navigation', signIn: 'Sign in',
   cta: 'Start Designing Your Booth', ctaShort: 'Start Designing', seeWork: 'See Our Booths',
   heroLabel: 'Exhibition booth design', heroTitle: 'Design your booth in minutes.', heroAccent: 'See it before you order.',

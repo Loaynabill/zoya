@@ -1,4 +1,4 @@
-.clients { background: var(--page); border-block-end: 1px solid var(--line); overflow: clip; }
+.clients { padding-block: clamp(54px, 7vw, 92px); background: linear-gradient(180deg, var(--page) 0%, color-mix(in srgb, var(--surface) 42%, var(--page)) 100%); border-block-end: 1px solid var(--line); overflow: clip; }
 .clients .section-intro { max-inline-size: 62ch; margin-inline: auto; text-align: center; }
 .clients .eyebrow { justify-content: center; }
 .clients .eyebrow::before { display: none; }

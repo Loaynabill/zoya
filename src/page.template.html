@@ -68,6 +68,16 @@
       <ul class="shell" aria-label="{{catalogLabel}}">{{heroCategories}}</ul>
     </div>
 
+    <section class="section clients" id="clients" aria-labelledby="clients-title">
+      <div class="shell">
+        <div class="section-intro" data-reveal><p class="eyebrow">{{clientsLabel}}</p><h2 id="clients-title">{{clientsTitle}}</h2><p class="lead">{{clientsDescription}}</p></div>
+      </div>
+      <div class="marquee" dir="ltr">
+        <div class="marquee-row"><div class="marquee-track marquee-track-forward"><div class="marquee-group">{{clientsRow1}}</div><div class="marquee-group" aria-hidden="true">{{clientsRow1}}</div></div></div>
+        <div class="marquee-row"><div class="marquee-track marquee-track-reverse"><div class="marquee-group">{{clientsRow2}}</div><div class="marquee-group" aria-hidden="true">{{clientsRow2}}</div></div></div>
+      </div>
+    </section>
+
     <section class="section comparison" id="problem-solution" aria-labelledby="problem-title">
       <div class="shell">
         <div class="section-intro" data-reveal><p class="eyebrow">{{problemLabel}}</p><h2 id="problem-title">{{problemTitle}}</h2></div>
@@ -95,19 +105,6 @@
 
     <aside class="inline-cta" aria-label="{{band}}"><div class="shell band-inner"><div><p>{{band}}</p><span class="band-note">{{bandNote}}</span></div><a class="button" href="{{portal}}" data-portal="after_process" data-magnetic>{{cta}}</a></div></aside>
 
-    <section class="section methods" id="design-methods" aria-labelledby="methods-title">
-      <div class="shell">
-        <div class="section-heading" data-reveal>
-          <div><p class="eyebrow">{{methodsLabel}}</p><h2 id="methods-title">{{methodsTitle}}</h2><p class="lead">{{methodsDescription}}</p></div>
-          <div class="carousel-controls" data-method-controls hidden>
-            <button type="button" class="icon-control" data-method-prev aria-controls="method-track" aria-label="{{prevMethod}}">{{chevronPrev}}</button>
-            <button type="button" class="icon-control" data-method-next aria-controls="method-track" aria-label="{{nextMethod}}">{{chevronNext}}</button>
-          </div>
-        </div>
-        <div class="method-track" id="method-track" tabindex="0" aria-label="{{methodsLabel}}">{{methods}}</div>
-      </div>
-    </section>
-
     <section class="section booth-preview" id="booth-preview" aria-labelledby="preview-title">
       <div class="shell preview-layout">
         <figure class="hero-visual preview-visual" data-booth-view>
@@ -127,14 +124,6 @@
       </div>
     </section>
 
-    <section class="section orders" id="order-process" aria-labelledby="orders-title">
-      <div class="shell">
-        <div class="split-intro" data-reveal><div><p class="eyebrow">{{ordersLabel}}</p><h2 id="orders-title">{{ordersTitle}}</h2></div><p class="lead">{{ordersDescription}}</p></div>
-        <ol class="order-track" data-order-track>{{orders}}</ol>
-        <p class="order-note">{{check}} {{orderNote}}</p>
-      </div>
-    </section>
-
     <section class="section work" id="our-work" aria-labelledby="work-title">
       <div class="shell">
         <div class="split-intro" data-reveal><div><p class="eyebrow">{{workLabel}}</p><h2 id="work-title">{{workTitle}}</h2></div><p class="lead">{{workDescription}}</p></div>
@@ -143,24 +132,6 @@
     </section>
 
     <aside class="inline-cta work-band" aria-label="{{workBand}}"><div class="shell band-inner"><p>{{workBand}}</p><a class="button" href="{{portal}}" data-portal="after_work" data-magnetic>{{cta}}</a></div></aside>
-
-    <section class="section clients" id="clients" aria-labelledby="clients-title">
-      <div class="shell">
-        <div class="section-intro" data-reveal><p class="eyebrow">{{clientsLabel}}</p><h2 id="clients-title">{{clientsTitle}}</h2><p class="lead">{{clientsDescription}}</p></div>
-      </div>
-      <div class="marquee" dir="ltr">
-        <div class="marquee-row"><div class="marquee-track marquee-track-forward"><div class="marquee-group">{{clientsRow1}}</div><div class="marquee-group" aria-hidden="true">{{clientsRow1}}</div></div></div>
-        <div class="marquee-row"><div class="marquee-track marquee-track-reverse"><div class="marquee-group">{{clientsRow2}}</div><div class="marquee-group" aria-hidden="true">{{clientsRow2}}</div></div></div>
-      </div>
-    </section>
-
-    <section class="section catalog" id="catalog" aria-labelledby="catalog-title">
-      <div class="shell">
-        <div class="split-intro" data-reveal><div><p class="eyebrow">{{catalogLabel}}</p><h2 id="catalog-title">{{catalogTitle}}</h2></div><p class="lead">{{catalogDescription}}</p></div>
-        <ul class="catalog-list">{{catalog}}</ul>
-        <p class="catalog-note">{{catalogNote}}</p>
-      </div>
-    </section>
 
     <section class="section why" id="why-zoya" aria-labelledby="why-title">
       <div class="shell why-layout">
@@ -176,6 +147,27 @@
       </div>
     </section>
 
+    <section class="section methods" id="design-methods" aria-labelledby="methods-title">
+      <div class="shell">
+        <div class="section-heading" data-reveal>
+          <div><p class="eyebrow">{{methodsLabel}}</p><h2 id="methods-title">{{methodsTitle}}</h2><p class="lead">{{methodsDescription}}</p></div>
+          <div class="carousel-controls" data-method-controls hidden>
+            <button type="button" class="icon-control" data-method-prev aria-controls="method-track" aria-label="{{prevMethod}}">{{chevronPrev}}</button>
+            <button type="button" class="icon-control" data-method-next aria-controls="method-track" aria-label="{{nextMethod}}">{{chevronNext}}</button>
+          </div>
+        </div>
+        <div class="method-track" id="method-track" tabindex="0" aria-label="{{methodsLabel}}">{{methods}}</div>
+      </div>
+    </section>
+
+    <section class="section catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="shell">
+        <div class="split-intro" data-reveal><div><p class="eyebrow">{{catalogLabel}}</p><h2 id="catalog-title">{{catalogTitle}}</h2></div><p class="lead">{{catalogDescription}}</p></div>
+        <ul class="catalog-list">{{catalog}}</ul>
+        <p class="catalog-note">{{catalogNote}}</p>
+      </div>
+    </section>
+
     <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
       <div class="shell">
         <div class="pricing-layout">
@@ -187,6 +179,14 @@
           </div>
         </div>
         <div class="price-options">{{priceOptions}}</div>
+      </div>
+    </section>
+
+    <section class="section orders" id="order-process" aria-labelledby="orders-title">
+      <div class="shell">
+        <div class="split-intro" data-reveal><div><p class="eyebrow">{{ordersLabel}}</p><h2 id="orders-title">{{ordersTitle}}</h2></div><p class="lead">{{ordersDescription}}</p></div>
+        <ol class="order-track" data-order-track>{{orders}}</ol>
+        <p class="order-note">{{check}} {{orderNote}}</p>
       </div>
     </section>
 
