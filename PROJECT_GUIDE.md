@@ -8,39 +8,38 @@
 
 المشروع مبني بأسلوب **Zero-Dependency** (بدون أي مكتبات أو أطر عمل خارجية في `node_modules`) ليظل خفيفًا وسريع التحميل:
 
-- **HTML5 & Vanilla CSS (`styles.css`)**:
+- **HTML5 & Vanilla CSS (`src/css/*.css`)**:
   - تصميم متجاوب بالكامل يدعم العربية (`dir="rtl"`) والإنجليزية (`dir="ltr"`) باستخدام خصائص CSS المنطقية (`inline-size`, `block-size`, `padding-inline`, `margin-block-start`).
-  - دعم متغيرات CSS (`--page`, `--surface`, `--accent`, `--lime`, إلخ) وتجاوب مع تفضيلات النظام (`prefers-reduced-motion`).
+  - ملفات CSS مقسمة حسب الأقسام داخل `src/css/` وتُجمع وتُضغط في `dist/styles.css` وقت البناء.
 - **Vanilla JavaScript (ES Modules)**:
-  - ملفات JS مقسمة بنظام الوحدات (`type="module"`) في `dist/js/` بدون Webpack أو Vite.
+  - ملفات JS مقسمة بنظام الوحدات (`type="module"`) في `src/js/` وتُنسخ إلى `dist/js/` بدون Webpack أو Vite.
 - **Three.js (مستضاف محليًا)**:
-  - موجود داخل `dist/assets/vendor/three.module.min.js` و `three.core.min.js`.
+  - موجود داخل `public/vendor/three.module.min.js` و `three.core.min.js` (ويُنسخ إلى `dist/assets/vendor/`).
   - يُستخدم لبناء ورسم مجسم البوث ثلاثي الأبعاد إجرائيًا (Procedural 3D Booth) عبر `WebGL2` مع إضاءة وظلال و`InstancedMesh` لتحسين الأداء.
 - **Node.js (v20+)**:
-  - يُستخدم فقط لتشغيل سكربت البناء (`build.mjs`) وخادم المعاينة المحلي (`preview.mjs`) بالاعتماد على وحدات Node الأساسية فقط (`node:fs/promises`, `node:http`, `node:path`, `node:url`).
-- **الخطوط والأصول المحلية**:
-  - الخط العربي: `noto-arabic.woff2` (Noto Sans Arabic).
-  - الخط اللاتيني: `roboto.woff2` (Roboto).
-  - الصور: جميع الصور مضغوطة بصيغة `WebP` بأحجام مناسبة للويب والموبايل.
+  - يُستخدم لتشغيل سكربت البناء (`scripts/build.mjs`)، وفحص الروابط والأصول (`scripts/check.mjs`)، وخادم المعاينة المحلي (`scripts/preview.mjs`) بالاعتماد على وحدات Node الأساسية فقط.
+- **الخطوط والأصول المحلية (`public/`)**:
+  - الخط العربي: `public/the-year-of-handicrafts-regular.otf` مع بديل `public/noto-arabic.woff2`.
+  - الخط اللاتيني: `public/roboto.woff2` (Roboto).
+  - الصور: مضغوطة بصيغة `WebP` (وأيقونات الشعارات بصيغة `PNG` شفافة).
 - **الاستضافة والنشر (Vercel)**:
-  - يتم النشر كموقع ثابت (Static Site) من مجلد `dist/` باستخدام `vercel.json`.
+  - يتم النشر كموقع ثابت (Static Site) من مجلد `dist/` باستخدام `vercel.json` مع ترويسات الأمان والتخزين المؤقت (`Cache-Control`).
 
 ---
 
 ## 2. كيف المشروع مبني ويعمل (Architecture & Build Flow)
 
-المشروع يعتمد على **توليد صفحات HTML ثابتة (Static Site Generation)** من قالب واحد ومحتوى ثنائي اللغة:
+المشروع يفصل تمامًا بين **الكود المصدري (`src/` و`public/`)** وبين **مخرجات البناء (`dist/`)**:
 
-1. **`page.template`**: يحتوي على هيكل HTML العام مع متغيرات مثل `{{heroTitle}}` و `{{steps}}` و `{{portal}}`.
-2. **`content.mjs`**: يحتوي على جميع النصوص العربية (`ar`) والإنجليزية (`en`) وبيانات المشاريع الستة (`projects`).
-3. **`dist/js/config.js`**: يحتوي على رابط البوابة (`portalUrl`) ورابط الموقع الأساسي (`siteOrigin`).
-4. **`build.mjs`**: يقرأ القالب والمحتوى والإعدادات، ويحقن أيقونات SVG وبيانات `Schema.org`، ثم يولّد 3 صفحات جاهزة داخل `dist/`:
-   - `dist/index.html` (العربية — الصفحة الرئيسية الافتراضية)
-   - `dist/ar/index.html` (النسخة العربية)
-   - `dist/en/index.html` (النسخة الإنجليزية)
-
-عند النشر على **Vercel**:
-- يقرأ Vercel ملف `vercel.json`، ويشغّل `npm run build` (`node build.mjs`)، ثم ينشر محتويات مجلد `dist/` مباشرة.
+1. **`src/page.template.html`**: يحتوي على هيكل HTML العام مع متغيرات مثل `{{heroTitle}}` و `{{steps}}` و `{{portal}}`.
+2. **`src/content/`**: يحتوي على النصوص العربية (`ar.mjs`) والإنجليزية (`en.mjs`)، والمشاريع (`projects.mjs`)، وشعارات العملاء (`clients.mjs`)، ويتم تجميعها في `index.mjs`.
+3. **`src/config.mjs`**: يحتوي على رابط البوابة (`portalUrl`) ورابط الموقع الأساسي (`siteOrigin`)، ويُستورد في البناء ويُنسخ إلى `dist/js/config.js` للمتصفح.
+4. **`scripts/build.mjs`**: يحذف `dist/` ويعيد إنشاءها في كل بناء:
+   - ينسخ `public/` إلى `dist/assets/` (وينسخ `public/robots.txt` إلى `dist/robots.txt`).
+   - ينسخ `src/js/` إلى `dist/js/` و`src/config.mjs` إلى `dist/js/config.js`.
+   - يجمع ملفات `src/css/*.css` بترتيب ثابت ويضغطها في `dist/styles.css`.
+   - يولّد `dist/index.html` و`dist/ar/index.html` و`dist/en/index.html`.
+5. **`scripts/check.mjs`**: يتحقق تلقائيًا في نهاية `npm run build` من وجود كل الملفات المشار إليها في `src` و`href` و`srcset` داخل `dist/**/*.html`.
 
 ---
 
@@ -50,52 +49,40 @@
 
 | الملف | الوظيفة |
 | :--- | :--- |
-| `package.json` | يعرّف المشروع كـ ES Module (`"type": "module"`) ويحتوي على أوامر `build` (`node build.mjs`) و `start` (`node preview.mjs`). |
-| `vercel.json` | إعدادات النشر على Vercel: يحدد أمر البناء (`npm run build`) ومجلد المخرجات (`dist`). |
-| `page.template` | القالب الأساسي لصفحة الهبوط (Header, Hero, Comparison, How It Works, Methods, Booth Preview, Order Process, Our Work, Catalog, Why Zoya, Pricing, FAQ, Footer, Gallery Dialog). |
-| `content.mjs` | ملف البيانات والمحتوى الكامل باللغتين العربية (`ar`) والإنجليزية (`en`) بالإضافة إلى مصفوفة `projects` الخاصة بمعرض الأعمال. |
-| `build.mjs` | سكربت البناء الذي يحوّل `page.template` + `content.mjs` + `config.js` + أيقونات SVG إلى ملفات HTML النهائية داخل `dist/`. |
-| `preview.mjs` | خادم HTTP محلي بسيط لتجربة مجلد `dist/` على `http://127.0.0.1:4173` مع دعم MIME types الصحيحة. |
-| `README.md` | ملف التوثيق الأولي للمشروع (تشغيل محلي، تتبع الأحداث، ملاحظات الأصول والمحتوى). |
+| `package.json` | يعرّف المشروع كـ ES Module ويحتوي على أوامر `build` (`node scripts/build.mjs && node scripts/check.mjs`) و `start` (`node scripts/preview.mjs`) و `check`. |
+| `vercel.json` | إعدادات النشر على Vercel: أمر البناء، مجلد `dist`، وترويسات `Cache-Control` و`X-Content-Type-Options` و`Referrer-Policy`. |
+| `.gitignore` | يستبعد `dist/` و`.vercel` و`.openai` من Git. |
+| `README.md` | التوثيق الأساسي للمشروع. |
 | `PROJECT_GUIDE.md` | هذا الملف الذي يشرح بنية المشروع وملفاته. |
 
 ---
 
-### ب) ملفات المخرجات والتنسيق في `dist/`
+### ب) مجلد المصدر `src/`
 
-| الملف | الوظيفة |
+| المسار | الوظيفة |
 | :--- | :--- |
-| `dist/index.html` | الصفحة الرئيسية المولّدة باللغة العربية (`dir="rtl"`). |
-| `dist/ar/index.html` | نسخة المسار `/ar/` باللغة العربية. |
-| `dist/en/index.html` | نسخة المسار `/en/` باللغة الإنجليزية (`dir="ltr"`). |
-| `dist/styles.css` | ملف التنسيقات الكامل للموقع: الألوان، الشبكة (Grid/Flex)، الأنيميشن، تنسيق الأقسام، واستعلامات الشاشات (`@media`) للديسكتوب والتابلت والموبايل. |
+| `src/page.template.html` | القالب الأساسي لصفحة الهبوط. |
+| `src/config.mjs` | الإعدادات العامة (`portalUrl` و `siteOrigin`). |
+| `src/icons.mjs` | خريطة أيقونات SVG ودالة `icon()`. |
+| `src/content/ar.mjs` | المحتوى العربي الكامل. |
+| `src/content/en.mjs` | المحتوى الإنجليزي الكامل. |
+| `src/content/projects.mjs` | مصفوفة المشاريع الستة لمعرض الأعمال. |
+| `src/content/clients.mjs` | قائمة شعارات العملاء والشركاء الـ 38. |
+| `src/content/index.mjs` | يعيد تصدير `copy` و `projects` و `clientLogos`. |
+| `src/css/*.css` | ملفات التنسيقات مقسمة: `base`, `header`, `hero`, `process`, `methods`, `work`, `clients`, `pricing`, `faq`, `footer`, `responsive`. |
+| `src/js/analytics.js` | تمرير معاملات `utm_*` وإرسال أحداث التتبع. |
+| `src/js/main.js` | إدارة الهيدر، قائمة الموبايل، طرق التصميم، خطوات الطلب، نافذة المعرض، والأسئلة الشائعة. |
+| `src/js/motion.js` | حركات التمرير، سكشن «كيف تعمل»، وتشغيل المجسم التفاعلي بالسحب بالماوس. |
+| `src/js/scene.js` | محرك الـ 3D المبني بـ Three.js لبناء البوث والتحكم في الكاميرا والدوران. |
 
 ---
 
-### ج) ملفات JavaScript في `dist/js/`
+### ج) مجلد الأصول `public/` والسكربتات `scripts/`
 
-| الملف | الوظيفة |
-| :--- | :--- |
-| `dist/js/config.js` | الإعدادات العامة للموقع: `portalUrl` (رابط تسجيل الدخول/البداية في البوابة) و `siteOrigin`. |
-| `dist/js/analytics.js` | مسؤول عن تمرير معاملات الحملات الإعلانية (`utm_*`) إلى روابط البوابة وتبديل اللغة، وإرسال أحداث التتبع (`gtag`, `fbq`, `dataLayer`, وحدث المتصفح `zoya:analytics`). |
-| `dist/js/main.js` | نقطة الدخول الرئيسية (`setupHeader`, `setupMethods`, `setupOrderTrack`, `setupGallery`, `setupFaq`)؛ يدير قائمة الموبايل، شريط طرق التصميم، خطوات الطلب، نافذة معرض الأعمال (Modal)، الأسئلة الشائعة، وإخفاء زر تبديل الثيم مع تثبيت الوضع الداكن. |
-| `dist/js/motion.js` | يدير الحركة والتفاعل في الصفحة: شريط التقدم عند التمرير، تثبيت وتحديث مراحل سكشن «كيف تعمل» (`#how-it-works`) على الديسكتوب والموبايل، تشغيل المجسم التلقائي في الهيرو (`data-always-live` و `data-auto-rotate`) مع التوقف عند الـ Hover، والتحكم في معاينة البوث ثلاثية الأبعاد (`#booth-preview`). |
-| `dist/js/scene.js` | محرك الـ 3D المبني بـ Three.js (`createBoothScene`): يبني البوث هندسيًا (الأرضية، الإطار، الجدران، الأثاث الداخلي، الإضاءة، الشاشات، الرفوف، الظلال)، ويدعم التجميع التدريجي (`setProgress`)، تغيير زوايا الكاميرا (`perspective`, `front`, `side`, `top`)، والدوران التلقائي مع التوقف عند الـ Hover (`setHovered`). |
-
----
-
-### د) مجلد الأصول `dist/assets/`
-
-- **`dist/assets/vendor/`**:
-  - `three.module.min.js`, `three.core.min.js`, `three-license.txt`: مكتبة Three.js مدمجة محليًا.
-- **`dist/assets/work/`**:
-  - صور المشاريع الستة في المعرض (`barbie`, `coffee`, `cultures`, `pfl`, `riyadh`, `taif`)، كل مشروع له غلاف (`-cover.webp` و `-cover-small.webp`) و4 صور تفصيلية (`-1.webp` إلى `-4.webp`).
-- **ملفات جذر `dist/assets/`**:
-  - `mark.webp`: شعار ZOYA.
-  - `hero.webp`, `hero-small.webp`: صورة العرض الثابتة لقسم المعاينة.
-  - `assembly.webp`: الصورة الثابتة الاحتياطية لسكشن «كيف تعمل».
-  - `method-components.webp`, `method-smart.webp`, `method-studio.webp`, `method-templates.webp`: صور بطاقات طرق التصميم الأربع.
-  - `noto-arabic.woff2`, `roboto.woff2` وملفات التراخيص الخاصة بها.
+- **`public/`**: يحتوي على `robots.txt` والخطوط والصور ومجلدات `vendor/` (Three.js) و`work/` و`clients/`.
+- **`scripts/build.mjs`**: سكربت البناء الكامل لمجلد `dist/`.
+- **`scripts/preview.mjs`**: خادم المعاينة المحلي على `http://127.0.0.1:4173`.
+- **`scripts/check.mjs`**: سكربت فحص الروابط والأصول داخل `dist/**/*.html`.
 
 ---
 
@@ -104,13 +91,15 @@
 من داخل مجلد `zoya-portal`:
 
 ```sh
-# إعادة بناء صفحات HTML بعد تعديل page.template أو content.mjs أو config.js
+# بناء الموقع في dist/ وفحص جميع الروابط والأصول
 npm run build
 
 # تشغيل المعاينة المحلية على http://127.0.0.1:4173
 npm start
 
+# فحص ملفات dist/ فقط
+npm run check
+
 # النشر المباشر على Vercel
 vercel --prod --yes
 ```
-

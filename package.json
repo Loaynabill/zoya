@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs",
-    "start": "node preview.mjs"
+    "build": "node scripts/build.mjs && node scripts/check.mjs",
+    "start": "node scripts/preview.mjs",
+    "check": "node scripts/check.mjs"
   }
 }

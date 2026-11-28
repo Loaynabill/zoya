@@ -1,0 +1,18 @@
+.clients { background: var(--page); border-block-end: 1px solid var(--line); overflow: clip; }
+.clients .section-intro { max-inline-size: 62ch; margin-inline: auto; text-align: center; }
+.clients .eyebrow { justify-content: center; }
+.clients .eyebrow::before { display: none; }
+.clients .lead { margin-inline: auto; }
+.marquee { display: grid; gap: 16px; margin-block-start: 38px; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-row { overflow: hidden; padding-block: 4px; }
+.marquee-track { display: flex; width: max-content; will-change: transform; }
+.marquee-track-forward { animation: marquee-scroll 52s linear infinite; }
+.marquee-track-reverse { animation: marquee-scroll 58s linear infinite reverse; }
+.marquee-row:hover .marquee-track { animation-play-state: paused; }
+.marquee-group { display: flex; align-items: center; gap: 16px; padding-inline-end: 16px; }
+.marquee-logo { display: grid; place-items: center; flex: none; inline-size: 210px; block-size: 92px; padding: 16px 26px; border-radius: 14px; background: color-mix(in srgb, var(--raised) 55%, transparent); border: 1px solid var(--line); transition: transform .25s cubic-bezier(.2,.6,.2,1), border-color .25s, background-color .25s, box-shadow .25s; }
+.marquee-logo img { max-inline-size: 136px; max-block-size: 52px; width: auto; height: auto; object-fit: contain; filter: invert(1) hue-rotate(180deg) brightness(1.08) opacity(.78); transition: filter .25s, transform .25s; }
+.marquee-logo:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--accent) 7%, var(--raised)); box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--accent) 28%, transparent); }
+.marquee-logo:hover img { filter: invert(1) hue-rotate(180deg) brightness(1.15) opacity(1); transform: scale(1.04); }
+@keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+

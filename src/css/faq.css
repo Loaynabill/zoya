@@ -1,0 +1,14 @@
+.faq { background: var(--surface); border-block: 1px solid var(--line); }
+.faq-layout { grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); align-items: start; }
+.faq-layout > :first-child { position: sticky; inset-block-start: calc(var(--header) + 28px); }
+.faq-list { border-block-start: 1px solid var(--line); }
+.faq-list details { border-block-end: 1px solid var(--line); }
+.faq-list summary { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 0; min-block-size: 53px; font-weight: 700; list-style: none; cursor: pointer; }
+.faq-list summary:hover { color: var(--accent); }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary span { position: relative; inline-size: 16px; block-size: 16px; flex: none; color: var(--accent); }
+.faq-list summary span::before, .faq-list summary span::after { content: ''; position: absolute; inset: 7px 1px auto; block-size: 1px; background: currentColor; }
+.faq-list summary span::after { transform: rotate(90deg); transition: transform .25s; }
+.faq-list details[open] summary span::after { transform: rotate(0); }
+.faq-list details > p { color: var(--muted); max-width: 58ch; padding-block: 0 15px; line-height: 1.65; }
+

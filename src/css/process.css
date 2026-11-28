@@ -1,0 +1,44 @@
+.section { padding-block: clamp(70px, 10vw, 148px); }
+.split-intro, .pricing-layout, .faq-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(22px, 7vw, 120px); align-items: end; }
+.split-intro .lead { max-inline-size: 45ch; }
+h2 { font-size: clamp(1.85rem, 3.6vw, 3.55rem); line-height: 1.02; letter-spacing: -.055em; font-weight: 800; }
+[dir='rtl'] h2 { line-height: 1.27; letter-spacing: -.04em; }
+h3 { font-size: clamp(1.02rem, 1.35vw, 1.28rem); line-height: 1.25; }
+[dir='rtl'] h3 { line-height: 1.55; }
+h4 { font-size: clamp(.95rem, 1.15vw, 1.1rem); line-height: 1.35; }
+.section-intro { max-inline-size: 950px; }
+.comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); margin-block: 34px 23px; }
+.comparison-card { padding: clamp(19px, 3vw, 39px); border: 1px solid var(--line); border-radius: 9px; background: var(--surface); transition: transform .25s cubic-bezier(.2,.6,.2,1), border-color .25s, box-shadow .25s; }
+.comparison-zoya { border-block-start: 2px solid var(--accent); background: var(--raised); }
+.comparison-zoya h3 { color: var(--accent); }
+.comparison-card ul { margin-block-start: 17px; }
+.comparison-card li { display: flex; align-items: center; gap: 9px; min-block-size: 43px; padding-block: 7px; color: var(--muted); border-block-end: 1px solid var(--line); }
+.comparison-card li:last-child { border-block-end: 0; }
+.comparison-card svg { inline-size: 17px; block-size: 17px; flex: none; color: var(--accent); }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-block-end: 35px; }
+.section-heading .lead, .pricing-layout .lead { margin-block-start: 14px; max-inline-size: 48ch; }
+
+.process { background: var(--surface); border-block-end: 1px solid var(--line); }
+.process-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; gap: clamp(25px, 7vw, 105px); padding-block: clamp(55px, 7vw, 105px); }
+.process h2 { font-size: clamp(1.8rem, 3.2vw, 3.25rem); }
+.steps { display: grid; gap: 0; margin-block-start: 28px; border-block-end: 1px solid var(--line); }
+.steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-block-start: 1px solid var(--line); }
+.steps h3 { font-size: clamp(.98rem, 1.15vw, 1.12rem); }
+.steps p { margin-block-start: 5px; color: var(--muted); line-height: 1.55; }
+.step-number { color: var(--accent); font: 600 .85rem/1.6 Roboto, sans-serif; font-variant-numeric: tabular-nums; }
+.assembly { position: relative; display: grid; grid-template-rows: 1fr auto auto; overflow: hidden; isolation: isolate; background: #140c24; color: #e3d6f5; border: 1px solid #483757; border-radius: 8px; }
+.assembly-grid { position: absolute; z-index: -1; inset: 0; opacity: .42; background-image: linear-gradient(90deg,#a885cf2c 1px,transparent 1px),linear-gradient(#a885cf2c 1px,transparent 1px); background-size: 35px 35px; mask-image: radial-gradient(ellipse at center,#000 24%,transparent 82%); }
+.assembly img { inline-size: 100%; aspect-ratio: 5 / 3; block-size: auto; object-fit: cover; mix-blend-mode: screen; }
+.assembly-canvas { position: absolute; inset: 0 0 55px; }
+.assembly.has-scene img { visibility: hidden; }
+.assembly figcaption { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; min-height: 51px; color: #e7d9f5; border-block-start: 1px solid #483757; padding: 9px 15px; font-size: .85rem; }
+.assembly figcaption [data-stage-text] { color: #b8ef8d; }
+.assembly-meter { block-size: 3px; background: #38274f; }
+.assembly-meter span { display: block; block-size: 100%; background: var(--lime); transform: scaleX(0); transform-origin: left; }
+[dir='rtl'] .assembly-meter span { transform-origin: right; }
+.inline-cta { background: var(--raised); border-block-end: 1px solid var(--line); }
+.band-inner { display: flex; justify-content: space-between; align-items: center; gap: 18px 30px; padding-block: 26px; }
+.band-inner p { font-weight: 700; font-size: clamp(1.12rem, 2vw, 1.55rem); }
+.band-inner .button { flex: none; }
+.band-note { display: block; margin-block-start: 4px; color: var(--muted); line-height: 1.55; }
+

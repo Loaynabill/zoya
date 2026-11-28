@@ -1,0 +1,25 @@
+.work { background: var(--surface); border-block: 1px solid var(--line); }
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px 18px; margin-block-start: clamp(28px, 4vw, 56px); }
+.work-card { min-width: 0; }
+.work-card a { display: block; text-decoration: none; border-radius: 8px; perspective: 1000px; }
+.work-image { aspect-ratio: 4/3; overflow: hidden; border-radius: 8px; position: relative; background: var(--raised); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .32s ease-out; }
+.work-image img { height: 100%; width: 100%; object-fit: cover; transform: translateY(var(--photo-y, 0px)) scale(1.055); transition: scale .65s cubic-bezier(.2,.55,.25,1), filter .35s; }
+.work-card a:hover img { scale: 1.045; }
+.work-details { position: absolute; inset-inline-start: 12px; inset-block-end: 12px; padding: 6px 11px; color: #faf5ff; background: #1b122a; border: 1px solid #745d8a; border-radius: 5px; opacity: 0; translate: 0 5px; transition: opacity .2s, translate .2s; font-size: .85rem; }
+.work-card a:hover .work-details, .work-card a:focus-visible .work-details { opacity: 1; translate: 0; }
+.work-copy { display: flex; justify-content: space-between; align-items: center; gap: 9px; padding: 13px 2px 11px; border-block-end: 1px solid var(--line); }
+.work-copy p { font-size: .8rem; color: var(--muted); margin-block-end: 4px; }
+.work-copy h3 { text-wrap: initial; }
+.work-open { display: grid; place-content: center; inline-size: 40px; block-size: 40px; flex: none; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); transition: color .2s, border .2s; }
+.work-card a:hover .work-open, .work-card a:focus-visible .work-open { color: var(--accent); border-color: var(--accent); }
+.gallery-dialog { inline-size: min(900px, calc(100% - 28px)); max-block-size: calc(100dvh - 28px); padding: clamp(12px, 2.6vw, 26px); border: 1px solid var(--line); border-radius: 10px; background: var(--page); color: var(--text); }
+.gallery-dialog::backdrop { background: #08030bdc; }
+body:has(.gallery-dialog[open]) { overflow-y: hidden; }
+.dialog-head, .dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.dialog-head { margin-block-end: 12px; }
+.dialog-head h2 { font-size: clamp(1.1rem, 2.5vw, 1.8rem); letter-spacing: -.025em; }
+.gallery-dialog figure { padding: 0; }
+.gallery-dialog figure img { width: 100%; block-size: min(59svh, 610px); object-fit: contain; background: var(--surface); border-radius: 4px; }
+.gallery-dialog figcaption { margin-block: 8px 15px; color: var(--muted); font-size: .9rem; }
+.dialog-actions { justify-content: center; }
+

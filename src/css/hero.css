@@ -1,0 +1,47 @@
+.hero, .final-cta {
+  --text: #f8f4ff;
+  --muted: #d3c9e0;
+  --accent: #a8ed70;
+  --line: #4a3b59;
+  color: var(--text);
+  background-color: var(--ink);
+}
+.hero { position: relative; overflow: clip; border-block-end: 1px solid var(--line); }
+.hero-inner { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; min-height: min(730px, calc(100svh - var(--header) - 68px)); gap: clamp(22px, 3.3vw, 48px); padding-block: clamp(48px, 6.4vw, 105px); }
+.hero-copy { position: relative; z-index: 1; }
+.hero h1 { font-size: clamp(2rem, 3.35vw, 3.65rem); line-height: 1.08; letter-spacing: -.055em; font-weight: 800; text-wrap: pretty; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+[dir='rtl'] .hero h1 { line-height: 1.31; font-size: clamp(1.9rem, 3.15vw, 3.45rem); letter-spacing: normal; font-weight: 700; }
+.hero-description { max-inline-size: 52ch; font-size: clamp(1.03rem, 1.55vw, 1.25rem); line-height: 1.55; color: var(--muted); margin-block-start: clamp(20px, 3vw, 34px); }
+[dir='rtl'] .hero-description { line-height: 1.8; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 28px; }
+.hero-note { display: flex; align-items: center; gap: 6px; margin-block-start: 16px; color: var(--muted); font-size: .825rem; }
+.hero-note svg { inline-size: 16px; block-size: 16px; color: var(--accent); }
+.hero-visual { position: relative; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; min-inline-size: 0; }
+.hero .hero-visual { inline-size: 100%; max-inline-size: 680px; justify-self: end; }
+.hero-poster, .hero-canvas { aspect-ratio: 3 / 2; width: 100%; }
+.hero-poster { display: block; position: relative; overflow: hidden; border-radius: 7px; transition: opacity .45s; }
+.hero-poster img { width: 100%; height: 100%; object-fit: cover; transform: translate(var(--hero-x, 0), var(--hero-y, 0)) scale(1.015); transition: transform .3s ease-out; }
+.hero-canvas { position: absolute; inset: 0 0 auto; visibility: hidden; opacity: 0; transition: opacity .45s, visibility 0s .45s; }
+.hero .hero-canvas { position: relative; inset: auto; }
+.hero-visual.is-live .hero-canvas { visibility: visible; opacity: 1; transition: opacity .45s; }
+.hero .hero-visual.is-live .hero-canvas { cursor: grab; touch-action: pan-y; }
+.hero .hero-visual.is-dragging .hero-canvas { cursor: grabbing; }
+.hero-visual.is-live .hero-poster { opacity: 0; }
+.hero-grid { position: absolute; z-index: -1; inset: -30px -35px 0; opacity: .6; background-image: linear-gradient(90deg, #a885cf19 1px, transparent 1px), linear-gradient(#a885cf19 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, #000 22%, transparent 72%); }
+.visual-caption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; min-block-size: 52px; gap: 5px 12px; margin-block-start: 11px; padding-block-start: 3px; border-block-start: 1px solid var(--line); color: var(--muted); font-size: .825rem; }
+.visual-caption > span::before { content: ''; display: inline-block; inline-size: 7px; block-size: 7px; margin-inline-end: 8px; border: 1px solid var(--accent); transform: rotate(45deg); }
+.view-toggle { color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 4px; padding: 7px 10px; min-block-size: 36px; cursor: pointer; }
+.view-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.hero-enter { animation: hero-enter .7s both cubic-bezier(.2,.65,.2,1); }
+.hero-enter:nth-child(2) { animation-delay: .07s; }
+.hero-enter:nth-child(3) { animation-delay: .14s; }
+.hero-enter:nth-child(4) { animation-delay: .21s; }
+.hero-enter:nth-child(5) { animation-delay: .28s; }
+@keyframes hero-enter { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: translateY(0); } }
+.benefit-rail { background: var(--surface); border-block-end: 1px solid var(--line); }
+.benefit-rail ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.benefit-rail li { display: flex; justify-content: center; align-items: center; min-block-size: 70px; gap: 10px; padding: 10px; font-weight: 600; font-size: .93rem; }
+.benefit-rail li + li { border-inline-start: 1px solid var(--line); }
+.benefit-rail svg { flex: none; color: var(--accent); }
+

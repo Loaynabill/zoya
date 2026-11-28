@@ -1,31 +1,16 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { copy, projects } from './content.mjs';
-import { config } from './dist/js/config.js';
+import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { copy, projects, clientLogos } from '../src/content/index.mjs';
+import { config } from '../src/config.mjs';
+import { icon } from '../src/icons.mjs';
 
-const template = await readFile(new URL('./page.template', import.meta.url), 'utf8');
+const rootDir = new URL('..', import.meta.url);
+const srcDir = new URL('../src/', import.meta.url);
+const publicDir = new URL('../public/', import.meta.url);
+const distDir = new URL('../dist/', import.meta.url);
+
+const template = await readFile(new URL('page.template.html', srcDir), 'utf8');
 const origin = config.siteOrigin.replace(/\/$/, '');
-const icons = {
-  check: '<path d="m5 12 4 4L19 6"/>',
-  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
-  close: '<path d="m6 6 12 12M6 18 18 6"/>',
-  left: '<path d="m14 6-6 6 6 6"/>',
-  right: '<path d="m10 6 6 6-6 6"/>',
-  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/>',
-  cube: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm-8 4.5 8 4.5 8-4.5M12 12v9"/>',
-  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 5h6m-6 4h6"/>',
-  expand: '<path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/>',
-  seat: '<path d="M5 12V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M4 12h16v5H4zm2 5v3m12-3v3"/>',
-  screen: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/>',
-  light: '<path d="M8.5 15c0-2-2.5-2.8-2.5-6a6 6 0 1 1 12 0c0 3.2-2.5 4-2.5 6zm.5 3h6m-5 3h4"/>',
-  sign: '<rect x="4" y="5" width="16" height="9" rx="1"/><path d="M8 14v6m8-6v6M8 9.5h8"/>',
-  frame: '<path d="M4 20V5h16v15m-13 0V8h10v12M4 5l3 3m13-3-3 3"/>',
-  wall: '<path d="M3 5h18v14H3zM3 12h18M8 5v7m8 0v7"/>',
-  spark: '<path d="m12 3 2 7 7 2-7 2-2 7-2-7-7-2 7-2 2-7Z"/>',
-  scale: '<circle cx="8" cy="6" r="2"/><path d="M5 20v-5H4v-3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v3h-1v5m5-15h4v15h-4m0-10h2m-2 5h2"/>',
-  layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-7 0v11"/>',
-};
 
-const icon = (name) => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
 const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const serialize = (object) => JSON.stringify(object).replace(/</g, '\\u003c');
 
@@ -34,18 +19,16 @@ const methods = ['components', 'smart', 'studio', 'templates'];
 const methodIcons = ['layers', 'spark', 'cube', 'layout'];
 const catalogIcons = ['seat', 'screen', 'light', 'sign', 'frame', 'wall', 'layers', 'spark', 'scale'];
 const views = ['perspective', 'front', 'side', 'top'];
-const clientLogos = [
-  ['sa-01.png', 'Creatives'], ['sa-02.png', 'National eLearning Center'], ['sa-03.png', 'Hyundai'], ['sa-04.png', 'Ministry of Human Resources and Social Development'],
-  ['sa-05.png', 'IPA Business Center'], ['sa-06.png', 'Academy for Developing Administrative Leaders'], ['sa-07.png', 'Jouf University'], ['sa-08.png', 'King Salman Global Academy for Arabic Language'],
-  ['sa-09.png', 'Jazan Principality'], ['sa-10.png', 'King Abdulaziz University'], ['sa-11.png', 'Hail Principality'], ['sa-12.png', 'King Saud University'],
-  ['int-01.png', 'Bovet 1822'], ['int-02.png', 'Ex Nihilo Paris'], ['int-03.png', 'Qatar Social Work'], ['int-04.png', 'VCUarts Qatar'],
-  ['int-05.png', 'Rule Fragrances'], ['int-06.png', 'Pasabahce'], ['int-07.png', 'Al Furqan'], ['int-08.png', 'Qatar University'],
-  ['int-09.png', 'Doha Festival City'], ['int-10.png', 'Parfums de Marly'], ['int-11.png', 'Wafra Trade'], ['int-12.png', 'Toys 4 Me'],
-  ['int-13.png', 'Louis Moinet'], ['int-14.png', 'Rolls-Royce'], ['int-15.png', 'M7'], ['int-16.png', 'Salling Group'],
-  ['int-17.png', 'Secret Notes'], ['int-18.png', 'Qatar Central Bank'], ['int-19.png', 'Qatar Investment Authority'], ['int-20.png', 'Blue Salon'],
-  ['int-21.png', 'Simit Sarayi'], ['int-22.png', 'Moja'], ['int-23.png', 'Ministry of Education Qatar'], ['int-24.png', 'La Maison Martinez'],
-  ['int-25.png', 'Alfa Romeo'], ['int-26.png', 'Godiva'],
-];
+const cssOrder = ['base', 'header', 'hero', 'process', 'methods', 'work', 'clients', 'pricing', 'faq', 'footer', 'responsive'];
+
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{}:;,])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+}
 
 function renderPage(lang, local, assetBase) {
   const rtl = local.direction === 'rtl';
@@ -125,9 +108,26 @@ function renderPage(lang, local, assetBase) {
   });
 }
 
+await rm(distDir, { recursive: true, force: true });
+await mkdir(distDir, { recursive: true });
+
+await cp(publicDir, new URL('assets/', distDir), {
+  recursive: true,
+  filter: (src) => !src.endsWith('robots.txt'),
+});
+await cp(new URL('robots.txt', publicDir), new URL('robots.txt', distDir));
+await cp(new URL('js/', srcDir), new URL('js/', distDir), { recursive: true });
+await cp(new URL('config.mjs', srcDir), new URL('js/config.js', distDir));
+
+const cssChunks = await Promise.all(
+  cssOrder.map((name) => readFile(new URL(`css/${name}.css`, srcDir), 'utf8'))
+);
+await writeFile(new URL('styles.css', distDir), minifyCss(cssChunks.join('\n')));
+
 for (const [lang, local] of Object.entries(copy)) {
-  const directory = new URL(`./dist/${lang}/`, import.meta.url);
+  const directory = new URL(`${lang}/`, distDir);
   await mkdir(directory, { recursive: true });
   await writeFile(new URL('index.html', directory), renderPage(lang, local, '../'));
 }
-await writeFile(new URL('./dist/index.html', import.meta.url), renderPage('ar', copy.ar, './'));
+await writeFile(new URL('index.html', distDir), renderPage('ar', copy.ar, './'));
+

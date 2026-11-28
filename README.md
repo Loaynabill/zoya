@@ -11,13 +11,13 @@ npm run build
 npm start
 ```
 
-Open `http://127.0.0.1:4173`. Deploy the complete `dist` directory to a static host with directory-index support. Run `npm run build` after changing `page.template`, `content.mjs`, or the portal or site URLs in `dist/js/config.js`.
+Open `http://127.0.0.1:4173`. Deploy the complete `dist` directory to a static host with directory-index support. Run `npm run build` after changing `src/page.template.html`, `src/content/*`, `src/css/*`, `src/js/*`, `public/*`, or the portal or site URLs in `src/config.mjs`.
 
 ## Portal and campaign tracking
 
-`dist/js/config.js` contains the onboarding link from the ZOYA project documents. Every design CTA and sign-in link uses that URL. It opens the portal’s email verification flow. The landing page forwards the six standard `utm_` campaign parameters when present.
+`src/config.mjs` (copied to `dist/js/config.js` on build) contains the onboarding link from the ZOYA project documents. Every design CTA and sign-in link uses that URL. It opens the portal’s email verification flow. The landing page forwards the six standard `utm_` campaign parameters when present.
 
-Bind these events through Google Tag Manager, or initialize Google Analytics and Meta Pixel through the site's consent flow. `dist/js/analytics.js` sends events through available `gtag` and `fbq` functions, with `dataLayer` available for Tag Manager and `zoya:analytics` available as a browser event. Configure your own approved IDs and vendor initialization. No tracking scripts or IDs are bundled.
+Bind these events through Google Tag Manager, or initialize Google Analytics and Meta Pixel through the site's consent flow. `src/js/analytics.js` sends events through available `gtag` and `fbq` functions, with `dataLayer` available for Tag Manager and `zoya:analytics` available as a browser event. Configure your own approved IDs and vendor initialization. No tracking scripts or IDs are bundled.
 
 | Event | Purpose |
 | --- | --- |
@@ -36,7 +36,7 @@ If the campaign conversion is a verified registration or a started design, fire 
 - The procedural booth includes a reception counter, product shelving, a branded display, a meeting area, a kiosk, and integrated lighting. Repeated parts such as floor tiles and wall slats are batched with Three.js instancing.
 - Touch layouts and reduced-motion settings show the full process. The dedicated preview loads WebGL on demand on supported devices. WebGL context loss restores the still. The methods strip scrolls natively using touch, trackpad, or keyboard and includes previous and next controls.
 - The brand mark comes from `Zoya Brand Guidelines.pdf`. The design-method illustrations and six portfolio stories come from `CP ZOYA.pdf`. The four photographs per story are sourced from the company profile. Riyadh Season is on pages 30 and 31.
-- Built-in ImageGen created the concept still for the illustrative 3D preview. The brief specified a photoreal modular exhibition booth with charcoal framing, lime trim, violet lighting, a stone reception counter, and a dark studio. WebP variants are in `dist/assets/hero.webp` and `dist/assets/hero-small.webp`.
+- Built-in ImageGen created the concept still for the illustrative 3D preview. The brief specified a photoreal modular exhibition booth with charcoal framing, lime trim, violet lighting, a stone reception counter, and a dark studio. WebP variants are in `public/hero.webp` and `public/hero-small.webp` (copied to `dist/assets/` on build).
 - Roboto is the brand's Latin typeface. Noto Sans Arabic is the Arabic fallback because a usable webfont for the specified Year of Handicrafts typeface was unavailable. Fonts and Three.js are self-hosted with their license files.
 
 ## Content awaiting confirmation

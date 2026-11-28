@@ -1,0 +1,36 @@
+.methods { overflow: clip; }
+.carousel-controls { display: flex; gap: 8px; }
+.carousel-controls .icon-control { inline-size: 46px; block-size: 46px; border-radius: 50%; background: var(--raised); }
+.carousel-controls .icon-control:hover:not(:disabled) { background: var(--lime); border-color: var(--lime); color: #17220c; }
+.method-track { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(15.5rem, calc((100% - 40px) / 3.16), 25rem); gap: 17px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-color: var(--line) transparent; scrollbar-width: thin; scroll-padding-inline: 2px; padding: 2px 2px 16px; }
+.method-card { --method-color: #d5b7f8; --method-pad: clamp(16px, 2vw, 24px); display: grid; grid-template-rows: auto 1fr auto; min-inline-size: 0; scroll-snap-align: start; border: 1px solid var(--line); background: var(--raised); border-radius: 14px; overflow: hidden; transition: border-color .25s; }
+.method-card[data-method='components'] { --method-color: #b8ef8d; border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+.method-card[data-method='smart'] { --method-color: #88e0eb; }
+.method-card[data-method='templates'] { --method-color: #d9cbf8; }
+.method-card:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.method-image { position: relative; isolation: isolate; overflow: hidden; background: #140c24; aspect-ratio: 16 / 10; }
+.method-image::after { content: ''; position: absolute; z-index: 0; inset: 0 0 55%; background: linear-gradient(#100a1ca8, transparent); pointer-events: none; }
+.method-image img { inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.6,.2,1); }
+.method-card:hover img { transform: scale(1.045); }
+.method-symbol, .method-recommended { position: absolute; z-index: 1; inset-block-start: 12px; }
+.method-symbol { inset-inline-start: 12px; display: grid; place-content: center; inline-size: 42px; block-size: 42px; color: var(--method-color); background: #211530; border: 1px solid #665273; border-radius: 9px; }
+.method-recommended { inset-inline-end: 12px; padding: 4px 10px; border-radius: 99px; color: #17220c; background: #b8ef8d; font-size: .82rem; font-weight: 750; }
+.method-copy { padding: var(--method-pad); }
+.method-copy h3 { font-size: clamp(1.12rem, 1.55vw, 1.4rem); }
+.method-copy p { color: var(--muted); line-height: 1.62; margin-block-start: 7px; }
+.method-audience { display: flex; align-items: center; min-block-size: 62px; padding: 11px var(--method-pad); border-block-start: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: .89rem; line-height: 1.55; font-weight: 600; }
+
+.booth-preview { background: var(--surface); border-block: 1px solid var(--line); }
+.preview-layout, .why-layout { display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, .93fr); align-items: center; gap: clamp(22px, 6vw, 90px); }
+.preview-visual { overflow: clip; background: #140c24; border: 1px solid #483757; border-radius: 9px; }
+.preview-visual .hero-poster { border-radius: 0; }
+.preview-visual .hero-grid { inset: 0; }
+.preview-visual .visual-caption { --text: #f8f4ff; --muted: #d3c9e0; --accent: #a8ed70; --line: #483757; padding: 7px 13px; margin: 0; }
+.preview-views { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 13px 13px; border-block-start: 1px solid #483757; }
+.preview-views button { min-block-size: 42px; padding: 6px 11px; background: transparent; color: #f1e7fa; border: 1px solid #635270; border-radius: 5px; cursor: pointer; }
+.preview-views button:hover, .preview-views button[aria-pressed='true'] { border-color: #a8ed70; color: #a8ed70; }
+.preview-copy .lead { margin-block-start: 14px; }
+.preview-features { margin-block-start: 21px; border-block-start: 1px solid var(--line); }
+.preview-features li { display: flex; align-items: center; gap: 9px; padding-block: 9px; border-block-end: 1px solid var(--line); font-weight: 650; }
+.preview-features svg { flex: none; inline-size: 17px; block-size: 17px; color: var(--accent); }
+

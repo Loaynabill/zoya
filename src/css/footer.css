@@ -1,0 +1,16 @@
+.final-cta { position: relative; padding-block: clamp(76px, 11vw, 150px); overflow: clip; border-block-end: 1px solid var(--line); }
+.final-cta::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg,transparent 0 35px,#ab66ff24 36px,transparent 37px 71px); pointer-events: none; mask-image: radial-gradient(ellipse at 100% 80%, #000, transparent 55%); }
+.final-inner { position: relative; z-index: 1; text-align: center; }
+.final-inner p { color: var(--muted); font-size: 1.1rem; margin-block: 16px 25px; }
+.site-footer { background: var(--page); }
+.footer-inner { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: clamp(20px, 5vw, 70px); padding-block: 37px; }
+.footer-inner p { color: var(--muted); margin-block-start: 13px; font-size: .9rem; }
+.footer-inner nav { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px 32px; }
+.footer-inner nav > div { display: grid; align-content: start; gap: 8px; }
+.footer-inner nav p { color: var(--text); margin-block-start: 0; font-weight: 750; }
+.footer-inner nav a { color: var(--muted); text-decoration: none; font-size: .9rem; }
+.footer-inner nav a:hover { color: var(--accent); }
+.footer-bottom { border-block-start: 1px solid var(--line); }
+.footer-bottom .shell { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; padding-block: 6px; }
+.footer-bottom p { color: var(--muted); font-size: .87rem; }
+
