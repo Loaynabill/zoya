@@ -1,0 +1,292 @@
+.journey {
+  position: relative;
+  background: #090612;
+  color: #f8f4ff;
+  border-block: 1px solid var(--line);
+}
+
+.journey-sticky {
+  position: relative;
+  min-block-size: 100svh;
+  display: grid;
+}
+
+.journey.is-scrolly {
+  block-size: 380svh;
+}
+
+.journey.is-scrolly .journey-sticky {
+  position: sticky;
+  top: 0;
+  block-size: 100svh;
+  overflow: hidden;
+}
+
+.journey-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.journey-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 48%, rgba(131, 0, 212, 0.24), transparent 72%),
+    radial-gradient(ellipse 46% 36% at 50% 62%, rgba(147, 227, 77, 0.1), transparent 70%),
+    linear-gradient(180deg, #090612 0%, #120b22 52%, #090612 100%);
+}
+
+.journey-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(90deg, rgba(168, 133, 207, 0.18) 1px, transparent 1px),
+    linear-gradient(rgba(168, 133, 207, 0.18) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at center, #000 18%, transparent 78%);
+}
+
+.journey-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.journey-canvas canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.journey-media {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.journey-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: saturate(1.04) contrast(1.05);
+}
+
+.journey-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(9, 6, 18, 0.86) 0%, rgba(9, 6, 18, 0.16) 28%, rgba(9, 6, 18, 0.22) 66%, rgba(9, 6, 18, 0.92) 100%),
+    radial-gradient(circle at center, transparent 42%, rgba(9, 6, 18, 0.72) 100%);
+}
+
+.journey-overlay {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  padding-block: calc(var(--header) + 18px) 28px;
+  min-block-size: 100svh;
+  pointer-events: none;
+}
+
+.journey-header {
+  text-align: center;
+  max-inline-size: 720px;
+  margin-inline: auto;
+}
+
+.journey-header h2 {
+  font-size: clamp(1.9rem, 3.8vw, 3.6rem);
+  color: #f8f4ff;
+}
+
+.journey-chapters {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 240px;
+}
+
+.journey-chapter {
+  text-align: center;
+  max-inline-size: 680px;
+  padding: 20px 24px;
+  border-radius: 16px;
+  background: rgba(14, 9, 26, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.journey.is-scrolly .journey-chapter {
+  position: absolute;
+  inset-inline: 0;
+  margin-inline: auto;
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  filter: blur(6px);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.journey.is-scrolly .journey-chapter[data-active='true'] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.journey-tag {
+  display: inline-block;
+  margin-block-end: 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #100a1c;
+  background: var(--lime);
+}
+
+.journey-chapter h3 {
+  font-size: clamp(1.45rem, 3vw, 2.65rem);
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.journey-chapter p {
+  margin: 12px auto 0;
+  max-inline-size: 52ch;
+  color: #dfd6ec;
+  font-size: clamp(0.96rem, 1.2vw, 1.12rem);
+  line-height: 1.65;
+}
+
+.journey-rail {
+  justify-self: center;
+  display: grid;
+  gap: 10px;
+  inline-size: min(100%, 620px);
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: rgba(16, 10, 28, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: auto;
+}
+
+.journey-rail-bar {
+  block-size: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.journey-rail-bar span {
+  display: block;
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--violet), var(--lime));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+[dir='rtl'] .journey-rail-bar span {
+  transform-origin: right;
+}
+
+.journey-dots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.journey-dot {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #b7abc9;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: color 0.2s, background-color 0.2s;
+}
+
+.journey-dot:hover {
+  color: #ffffff;
+}
+
+.journey-dot[aria-pressed='true'] {
+  color: #100a1c;
+  background: var(--lime);
+}
+
+/* Fallback / reduced-motion static layout */
+.journey:not(.is-scrolly) {
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+.journey:not(.is-scrolly) .journey-sticky {
+  min-block-size: auto;
+}
+
+.journey:not(.is-scrolly) .journey-overlay {
+  min-block-size: auto;
+  padding-block: 0;
+  gap: 28px;
+}
+
+.journey:not(.is-scrolly) .journey-chapters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  inline-size: 100%;
+}
+
+.journey:not(.is-scrolly) .journey-chapter {
+  text-align: start;
+  max-inline-size: none;
+  block-size: 100%;
+}
+
+.journey:not(.is-scrolly) .journey-rail {
+  display: none;
+}
+
+.journey:not(.is-scrolly) .journey-media-final {
+  opacity: 0.24;
+}
+
+@media (max-width: 720px) {
+  .journey-dots {
+    gap: 2px;
+  }
+
+  .journey-dot {
+    font-size: 0.74rem;
+    padding: 5px 4px;
+  }
+
+  .journey:not(.is-scrolly) .journey-chapters {
+    grid-template-columns: 1fr;
+  }
+}
+

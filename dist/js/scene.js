@@ -281,7 +281,251 @@ function makeBooth(scene, onTexture) {
   return group;
 }
 
-export function createBoothScene(host, { assembly = false, autoRotate = false, onLoss } = {}) {
+function makeAssemblyBooth(scene, onTexture) {
+  const standard = (color, roughness = .55, metalness = .12, options = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...options });
+  const glow = (color, strength = 1.25) => standard(color, .3, 0, { emissive: color, emissiveIntensity: strength });
+  const obsidian = standard(0x181324, .42, .45);
+  const slate = standard(0x2d263d, .5, .28);
+  const stone = standard(0xf0e7df, .48, .05, { map: surfaceTexture() });
+  const oak = standard(0xd8b994, .62, .06, { map: surfaceTexture(true) });
+  const bronze = standard(0xb5895a, .35, .58);
+  const teal = glow(0x06b4c7, 1.15);
+  const lime = glow(0xa8ed70, 1.35);
+  const spot = glow(0xffe7c2, 1.6);
+  const display = new THREE.MeshBasicMaterial({ map: displayTexture(), toneMapped: false });
+
+  const group = Object.fromEntries(Object.keys(stages).map((name) => [name, new THREE.Group()]));
+  Object.values(group).forEach((part) => scene.add(part));
+
+  const addMesh = (parent, geometry, material, at, rot = [0, 0, 0], casts = true) => {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(...at);
+    mesh.rotation.set(...rot);
+    mesh.castShadow = casts;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  };
+
+  const zone = (parent, name, at = [0, 0, 0]) => {
+    const g = new THREE.Group();
+    g.name = name;
+    g.position.set(...at);
+    parent.add(g);
+    return g;
+  };
+
+  // 1. Platform: Circular two-tier island stage
+  addMesh(group.platform, new THREE.CylinderGeometry(4.55, 4.7, .16, 48), obsidian, [0, .08, 0]);
+  addMesh(group.platform, new THREE.CylinderGeometry(4.15, 4.2, .12, 48), slate, [0, .22, 0]);
+  addMesh(group.platform, new THREE.TorusGeometry(4.58, .026, 12, 64), teal, [0, .15, 0], [Math.PI / 2, 0, 0], false);
+
+  // 2. Frame: Four angled architectural pylons + floating circular halo canopy
+  const pylonAngles = [Math.PI * 0.22, Math.PI * 0.78, Math.PI * 1.22, Math.PI * 1.78];
+  pylonAngles.forEach((angle) => {
+    const px = Math.sin(angle) * 3.15;
+    const pz = Math.cos(angle) * 2.75;
+    addMesh(group.frame, new THREE.BoxGeometry(.22, 3.55, .22), obsidian, [px, 1.95, pz], [0, angle, 0]);
+    addMesh(group.frame, new THREE.BoxGeometry(.08, 3.45, .08), bronze, [px * .94, 1.95, pz * .94], [0, angle, 0]);
+  });
+
+  const canopy = zone(group.frame, 'canopy');
+  addMesh(canopy, new THREE.TorusGeometry(2.55, .16, 16, 64), obsidian, [0, 3.65, 0], [Math.PI / 2, 0, 0]);
+  addMesh(canopy, new THREE.CylinderGeometry(1.15, 1.15, .14, 40), slate, [0, 3.66, 0]);
+  for (let i = 0; i < 4; i += 1) {
+    const a = (i * Math.PI) / 2 + Math.PI / 4;
+    addMesh(canopy, new THREE.BoxGeometry(.1, .1, 2.5), bronze, [Math.sin(a) * 1.3, 3.65, Math.cos(a) * 1.3], [0, a, 0]);
+  }
+
+  // 3. Walls: Staggered curved fin wings at the rear
+  for (let i = -7; i <= 7; i += 1) {
+    const t = i / 7;
+    const angle = t * 0.82;
+    const wx = Math.sin(angle) * 3.45;
+    const wz = -Math.cos(angle) * 2.55;
+    const height = 2.85 - Math.abs(t) * 0.65;
+    const mat = i % 2 === 0 ? oak : slate;
+    addMesh(group.walls, new THREE.BoxGeometry(.14, height, .34), mat, [wx, .28 + height / 2, wz], [0, -angle, 0]);
+  }
+
+  // 4. Interior: Central circular reception island + 3 display vitrines + lounge pods
+  const island = zone(group.interior, 'island-bar', [0, .28, .85]);
+  addMesh(island, new THREE.CylinderGeometry(1.15, 1.05, .92, 36), stone, [0, .46, 0]);
+  addMesh(island, new THREE.CylinderGeometry(1.24, 1.24, .06, 36), obsidian, [0, .95, 0]);
+  addMesh(island, new THREE.TorusGeometry(1.14, .02, 10, 48), bronze, [0, .86, 0], [Math.PI / 2, 0, 0], false);
+  [-.68, .68].forEach((sx) => {
+    addMesh(island, new THREE.CylinderGeometry(.06, .16, .62, 16), bronze, [sx, .31, .95]);
+    addMesh(island, new THREE.CylinderGeometry(.24, .20, .08, 20), obsidian, [sx, .65, .95]);
+  });
+
+  // 3 illuminated showcase pedestals
+  [[-2.25, .28, .95], [2.25, .28, .95], [-1.75, .28, -1.05]].forEach(([vx, vy, vz], idx) => {
+    addMesh(group.interior, new THREE.CylinderGeometry(.42, .46, 1.05, 24), obsidian, [vx, vy + .525, vz]);
+    addMesh(group.interior, new THREE.CylinderGeometry(.38, .38, .05, 24), bronze, [vx, vy + 1.07, vz]);
+    const itemMat = idx === 1 ? teal : stone;
+    addMesh(group.interior, new THREE.OctahedronGeometry(.22, 0), itemMat, [vx, vy + 1.35, vz], [0, idx, 0]);
+  });
+
+  // Lounge bench on right
+  const lounge = zone(group.interior, 'lounge-pod', [1.85, .28, -.75]);
+  addMesh(lounge, new THREE.CylinderGeometry(.95, .95, .38, 24, 1, false, 0, Math.PI), slate, [0, .19, 0], [0, -.5, 0]);
+  addMesh(lounge, new THREE.CylinderGeometry(.38, .38, .44, 24), oak, [-.35, .22, .45]);
+
+  // 5. Details: Glowing halo ring, LED digital totem, & spotlights
+  addMesh(group.details, new THREE.TorusGeometry(2.55, .032, 12, 64), lime, [0, 3.49, 0], [Math.PI / 2, 0, 0], false);
+  addMesh(group.details, new THREE.TorusGeometry(1.15, .025, 10, 48), teal, [0, 3.57, 0], [Math.PI / 2, 0, 0], false);
+
+  addMesh(group.details, new THREE.BoxGeometry(2.5, 1.55, .12), obsidian, [0, 2.05, -2.05]);
+  addMesh(group.details, new THREE.PlaneGeometry(2.34, 1.38), display, [0, 2.05, -1.98], [0, 0, 0], false);
+
+  const overhead = zone(group.details, 'ceiling-lights');
+  for (let i = 0; i < 6; i += 1) {
+    const a = (i * Math.PI) / 3;
+    addMesh(overhead, new THREE.CylinderGeometry(.09, .09, .08, 16), obsidian, [Math.sin(a) * 2.55, 3.47, Math.cos(a) * 2.55], [0, 0, 0], false);
+    addMesh(overhead, new THREE.CylinderGeometry(.07, .07, .02, 16), spot, [Math.sin(a) * 2.55, 3.42, Math.cos(a) * 2.55], [0, 0, 0], false);
+  }
+
+  const loader = new THREE.TextureLoader();
+  loader.load(new URL('../assets/mark.webp', import.meta.url).href, (texture) => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    const logo = new THREE.MeshBasicMaterial({ map: texture, transparent: true });
+    addMesh(group.details, new THREE.PlaneGeometry(.58, .58), logo, [0, 3.66, 1.16], [0, 0, 0], false);
+    addMesh(group.details, new THREE.PlaneGeometry(.36, .36), logo, [0, .74, 2.01], [0, 0, 0], false);
+    onTexture();
+  });
+
+  return group;
+}
+
+function makePreviewBooth(scene, onTexture) {
+  const standard = (color, roughness = .55, metalness = .12, options = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...options });
+  const glow = (color, strength = 1.25) => standard(color, .3, 0, { emissive: color, emissiveIntensity: strength });
+  const charcoal = standard(0x1b1726, .46, .36);
+  const plum = standard(0x35244d, .52, .22);
+  const stone = standard(0xf2ebe3, .5, .04, { map: surfaceTexture() });
+  const oak = standard(0xdfb98f, .62, .05, { map: surfaceTexture(true) });
+  const bronze = standard(0xb88b58, .38, .55);
+  const fabric = standard(0x615975, .92, 0);
+  const lime = glow(0xa8ed70, 1.35);
+  const violet = glow(0x9b51ff, 1.05);
+  const spot = glow(0xffe6bf, 1.65);
+  const display = new THREE.MeshBasicMaterial({ map: displayTexture(), toneMapped: false });
+
+  const group = Object.fromEntries(Object.keys(stages).map((name) => [name, new THREE.Group()]));
+  Object.values(group).forEach((part) => scene.add(part));
+
+  const addBox = (parent, material, size, at, rot = [0, 0, 0], casts = true) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
+    mesh.position.set(...at);
+    mesh.rotation.set(...rot);
+    mesh.castShadow = casts;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  };
+
+  const addCyl = (parent, material, rTop, rBot, h, at, casts = true) => {
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rBot, h, 24), material);
+    mesh.position.set(...at);
+    mesh.castShadow = casts;
+    mesh.receiveShadow = true;
+    parent.add(mesh);
+    return mesh;
+  };
+
+  const zone = (parent, name, at = [0, 0, 0]) => {
+    const g = new THREE.Group();
+    g.name = name;
+    g.position.set(...at);
+    parent.add(g);
+    return g;
+  };
+
+  // 1. Platform: L-stepped terrazzo/stone & dark trim
+  addBox(group.platform, charcoal, [8.2, .16, 5.4], [0, .08, 0]);
+  addBox(group.platform, stone, [7.95, .04, 5.15], [0, .18, 0], [0, 0, 0], false);
+  addBox(group.platform, bronze, [8.22, .03, .03], [0, .14, 2.7], [0, 0, 0], false);
+
+  // 2. Frame: Cantilevered L-shaped architectural portal + floating roof beam
+  addBox(group.frame, charcoal, [.36, 3.65, 5.1], [-3.82, 2.02, -.05]);
+  addBox(group.frame, charcoal, [7.95, .36, .42], [0, 3.72, -2.38]);
+  addBox(group.frame, charcoal, [5.4, .28, .34], [-1.1, 3.72, 2.15]);
+  addBox(group.frame, charcoal, [.34, 3.65, .34], [1.45, 2.02, 2.15]);
+
+  const canopy = zone(group.frame, 'canopy');
+  for (let i = 0; i < 6; i += 1) {
+    addBox(canopy, oak, [.16, .18, 4.55], [-3.1 + i * .92, 3.66, -.12]);
+  }
+  addBox(canopy, charcoal, [5.6, .08, 4.65], [-1.1, 3.8, -.12]);
+
+  // 3. Walls: Back showcase wall with 3 recessed lit niches + left monolith
+  addBox(group.walls, plum, [7.7, 3.35, .24], [0, 1.88, -2.42]);
+  addBox(group.walls, oak, [.18, 3.35, 4.75], [-3.62, 1.88, -.05]);
+  // Recessed gallery arches / frames on back wall
+  [-2.2, -.2, 1.8].forEach((nx) => {
+    addBox(group.walls, stone, [1.42, 2.2, .08], [nx, 1.55, -2.26]);
+    addBox(group.walls, bronze, [1.48, .06, .12], [nx, 2.68, -2.24]);
+    addBox(group.walls, bronze, [1.48, .06, .12], [nx, .42, -2.24]);
+  });
+
+  // 4. Interior: Cantilevered reception desk (front-right) + lounge & meeting table (center-left)
+  const desk = zone(group.interior, 'reception-desk', [2.15, .2, 1.15]);
+  addBox(desk, stone, [2.35, .94, .82], [0, .47, 0]);
+  addBox(desk, oak, [2.5, .08, .92], [-.08, .98, 0]);
+  addBox(desk, bronze, [2.35, .12, .04], [0, .14, .42], [0, 0, 0], false);
+
+  const lounge = zone(group.interior, 'gallery-lounge', [-1.55, .2, .65]);
+  addBox(lounge, charcoal, [2.45, .02, 2.1], [0, .01, 0], [0, 0, 0], false);
+  addBox(lounge, fabric, [1.85, .36, .78], [0, .2, -.62]);
+  addBox(lounge, fabric, [1.85, .44, .16], [0, .56, -.93]);
+  addBox(lounge, oak, [1.05, .06, .62], [0, .38, .25]);
+  addCyl(lounge, bronze, .06, .12, .34, [0, .18, .25]);
+  [-.85, .85].forEach((ax) => {
+    addBox(lounge, fabric, [.62, .34, .62], [ax, .18, .35]);
+  });
+
+  // Display plinths in front of niches
+  [-2.2, -.2, 1.8].forEach((nx, i) => {
+    addBox(group.interior, charcoal, [.56, .68, .52], [nx, .54, -1.72]);
+    addCyl(group.interior, i === 1 ? bronze : stone, .14, .18, .28, [nx, 1.02, -1.72]);
+  });
+
+  // 5. Details: Wide panoramic screen on left wall, neon accents, & linear pendant lights
+  addBox(group.details, charcoal, [.12, 1.65, 2.95], [-3.48, 1.95, -.15]);
+  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(2.78, 1.48), display);
+  screenMesh.position.set(-3.41, 1.95, -.15);
+  screenMesh.rotation.y = Math.PI / 2;
+  group.details.add(screenMesh);
+
+  addBox(group.details, lime, [5.4, .035, .035], [-1.1, 3.55, 2.33], [0, 0, 0], false);
+  addBox(group.details, violet, [7.65, .03, .03], [0, 3.52, -2.25], [0, 0, 0], false);
+  [-2.2, -.2, 1.8].forEach((nx) => {
+    addBox(group.details, spot, [1.2, .025, .03], [nx, 2.62, -2.2], [0, 0, 0], false);
+  });
+
+  const overhead = zone(group.details, 'ceiling-lights');
+  [-2.5, -.8, .9].forEach((lx) => {
+    addBox(overhead, charcoal, [.08, .06, 3.6], [lx, 3.54, -.1], [0, 0, 0], false);
+    addBox(overhead, spot, [.04, .02, 3.4], [lx, 3.5, -.1], [0, 0, 0], false);
+  });
+
+  const loader = new THREE.TextureLoader();
+  loader.load(new URL('../assets/mark.webp', import.meta.url).href, (texture) => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    const logo = new THREE.MeshBasicMaterial({ map: texture, transparent: true });
+    const wallLogo = new THREE.Mesh(new THREE.PlaneGeometry(.62, .62), logo);
+    wallLogo.position.set(2.15, .68, 1.58);
+    group.details.add(wallLogo);
+    const fasciaLogo = new THREE.Mesh(new THREE.PlaneGeometry(.56, .56), logo);
+    fasciaLogo.position.set(-1.1, 3.72, 2.34);
+    group.details.add(fasciaLogo);
+    onTexture();
+  });
+
+  return group;
+}
+
+export function createBoothScene(host, { assembly = false, variant = assembly ? 'assembly' : 'hero', autoRotate = false, introBuild = false, onLoss } = {}) {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -297,7 +541,8 @@ export function createBoothScene(host, { assembly = false, autoRotate = false, o
   const target = new THREE.Vector3(0, 1.49, 0);
   const pointer = new THREE.Vector2();
   const pointerGoal = new THREE.Vector2();
-  const booth = makeBooth(scene, requestRender);
+  const boothBuilders = { hero: makeBooth, assembly: makeAssemblyBooth, preview: makePreviewBooth };
+  const booth = (boothBuilders[variant] || makeBooth)(scene, requestRender);
   const canopy = booth.frame.getObjectByName('canopy');
   const ceilingLights = booth.details.getObjectByName('ceiling-lights');
   let view = 'perspective';
@@ -335,8 +580,9 @@ export function createBoothScene(host, { assembly = false, autoRotate = false, o
   warm.position.set(.8, 3.37, 1.16);
   scene.add(purple, warm);
 
-  let progress = assembly ? 0 : 1;
+  let progress = assembly || introBuild ? 0 : 1;
   let progressGoal = progress;
+  let building = introBuild;
   let frame = 0;
   let visible = !assembly;
   let lost = false;
@@ -373,9 +619,16 @@ export function createBoothScene(host, { assembly = false, autoRotate = false, o
     const elapsed = lastTime ? Math.min(70, now - lastTime) : 16;
     const blend = 1 - Math.exp(-elapsed / 82);
     lastTime = now;
+    if (building) {
+      progressGoal = Math.min(1, progressGoal + elapsed / 2400);
+    }
     progress = Math.abs(progressGoal - progress) < .001 ? progressGoal : MathUtils.lerp(progress, progressGoal, blend);
+    if (building && progress >= .995) {
+      building = false;
+      progress = 1;
+    }
     if (view === 'perspective') pointer.lerp(pointerGoal, blend);
-    if (autoRotate && view === 'perspective' && !hovered) spin = (spin + elapsed * .00028) % (Math.PI * 2);
+    if (autoRotate && !building && view === 'perspective' && !hovered) spin = (spin + elapsed * .00028) % (Math.PI * 2);
     const finish = MathUtils.smoothstep(progress, .73, 1);
     Object.entries(stages).forEach(([name, range]) => {
       const amount = MathUtils.smoothstep(progress, ...range);
@@ -408,7 +661,7 @@ export function createBoothScene(host, { assembly = false, autoRotate = false, o
     renderer.render(scene, camera);
     const movingCamera = view === 'perspective' && pointer.distanceToSquared(pointerGoal) > .00001;
     const spinning = autoRotate && view === 'perspective' && !hovered;
-    if (progress !== progressGoal || movingCamera || spinning) requestRender();
+    if (building || progress !== progressGoal || movingCamera || spinning) requestRender();
     else lastTime = 0;
   }
 

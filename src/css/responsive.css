@@ -10,8 +10,9 @@
   .is-pinned .steps li.is-active p { margin-block-start: 5px; }
 }
 
-@media (max-width: 1030px) {
-  .main-nav { gap: 14px; }
+@media (max-width: 1120px) {
+  .main-nav { gap: 10px; }
+  .main-nav a { font-size: .82rem; }
   .header-actions { gap: 8px; }
   .login { display: none; }
 }
@@ -44,6 +45,8 @@
   .order-disclosure { margin-block-start: 5px; }
   .order-outcome { position: static; margin: 8px 0 0; margin-inline-start: calc(var(--order-marker) + 12px); }
   .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .testimonials-grid { grid-auto-columns: minmax(0, calc((100% - 18px) / 2.12)); }
+  .final-layout { grid-template-columns: minmax(0, 1fr); }
   .footer-inner { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
@@ -83,7 +86,7 @@
   .carousel-controls { gap: 4px; }
   .methods .section-heading { flex-wrap: wrap; }
   .methods .carousel-controls { margin-inline-start: auto; }
-  .method-track { grid-auto-columns: 85%; gap: 12px; }
+  .method-track, .testimonials-grid { grid-auto-columns: 85%; gap: 12px; }
   .work-grid { grid-template-columns: minmax(0,1fr); gap: 21px; }
   .work-card .work-image { aspect-ratio: 1.48; }
   .catalog-list { grid-template-columns: repeat(2,minmax(0,1fr)); }

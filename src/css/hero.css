@@ -24,10 +24,10 @@
 .hero-poster img { width: 100%; height: 100%; object-fit: cover; transform: translate(var(--hero-x, 0), var(--hero-y, 0)) scale(1.015); transition: transform .3s ease-out; }
 .hero-canvas { position: absolute; inset: 0 0 auto; visibility: hidden; opacity: 0; transition: opacity .45s, visibility 0s .45s; }
 .hero .hero-canvas { position: relative; inset: auto; }
-.hero-visual.is-live .hero-canvas { visibility: visible; opacity: 1; transition: opacity .45s; }
+.hero-visual.is-live .hero-canvas, .hero-visual.is-static-scene .hero-canvas { visibility: visible; opacity: 1; transition: opacity .45s; }
 .hero .hero-visual.is-live .hero-canvas { cursor: grab; touch-action: pan-y; }
 .hero .hero-visual.is-dragging .hero-canvas { cursor: grabbing; }
-.hero-visual.is-live .hero-poster { opacity: 0; }
+.hero-visual.is-live .hero-poster, .hero-visual.is-static-scene .hero-poster { opacity: 0; }
 .hero-grid { position: absolute; z-index: -1; inset: -30px -35px 0; opacity: .6; background-image: linear-gradient(90deg, #a885cf19 1px, transparent 1px), linear-gradient(#a885cf19 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, #000 22%, transparent 72%); }
 .visual-caption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; min-block-size: 52px; gap: 5px 12px; margin-block-start: 11px; padding-block-start: 3px; border-block-start: 1px solid var(--line); color: var(--muted); font-size: .825rem; }
 .visual-caption > span::before { content: ''; display: inline-block; inline-size: 7px; block-size: 7px; margin-inline-end: 8px; border: 1px solid var(--accent); transform: rotate(45deg); }

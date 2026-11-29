@@ -18,8 +18,8 @@ function setupHeader() {
     themeColor.content = mode === 'light' ? '#faf8fd' : '#100a1c';
   }
 
-  applyTheme('dark');
-  theme.hidden = true;
+  try { applyTheme(localStorage.getItem('zoya-theme') === 'light' ? 'light' : 'dark'); } catch { applyTheme('dark'); }
+  theme.hidden = false;
   theme.addEventListener('click', () => {
     const mode = root.dataset.theme === 'light' ? 'dark' : 'light';
     applyTheme(mode);
@@ -193,9 +193,60 @@ function setupGallery() {
   });
 }
 
+function setupContactForm() {
+  const form = document.querySelector('[data-contact-form]');
+  if (form) {
+    const status = form.querySelector('[data-form-status]');
+    const pills = [...form.querySelectorAll('[data-need-pill]')];
+    const hiddenNeed = form.elements.need;
+    const syncNeed = () => {
+      if (!hiddenNeed) return;
+      hiddenNeed.value = pills
+        .filter((pill) => pill.getAttribute('aria-pressed') === 'true')
+        .map((pill) => pill.textContent.trim())
+        .join(', ');
+    };
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        pill.setAttribute('aria-pressed', String(pill.getAttribute('aria-pressed') !== 'true'));
+        syncNeed();
+      });
+    });
+    syncNeed();
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      track('zoya_contact_submit', {
+        has_details: Boolean(form.elements.details?.value.trim()),
+        need: hiddenNeed?.value || '',
+      });
+      form.reset();
+      if (status) status.hidden = false;
+    });
+  }
+
+  const locationCard = document.querySelector('[data-location-card]');
+  if (locationCard) {
+    const tabs = [...locationCard.querySelectorAll('[data-location-tab]')];
+    const frame = locationCard.querySelector('[data-location-frame]');
+    const address = locationCard.querySelector('[data-location-address]');
+    const directions = locationCard.querySelector('[data-location-directions]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
+        const query = encodeURIComponent(tab.dataset.query || '');
+        if (frame) frame.src = `https://maps.google.com/maps?q=${query}&t=&z=12&ie=UTF8&iwloc=&output=embed`;
+        if (address) address.textContent = tab.dataset.address || '';
+        if (directions) directions.href = `https://maps.google.com/?q=${query}`;
+      });
+    });
+  }
+}
+
 setupHeader();
 setupPortalLinks();
 setupMethods();
 setupOrderTrack();
 setupGallery();
+setupContactForm();
 setupMotion(reduced);

@@ -39,7 +39,7 @@
    - ينسخ `src/js/` إلى `dist/js/` و`src/config.mjs` إلى `dist/js/config.js`.
    - يجمع ملفات `src/css/*.css` بترتيب ثابت ويضغطها في `dist/styles.css`.
    - يولّد `dist/index.html` و`dist/ar/index.html` و`dist/en/index.html`.
-5. **`scripts/check.mjs`**: يتحقق تلقائيًا في نهاية `npm run build` من وجود كل الملفات المشار إليها في `src` و`href` و`srcset` داخل `dist/**/*.html`.
+5. **`scripts/check.mjs`**: يتحقق تلقائيًا في نهاية `npm run build` من وجود كل الملفات المشار إليها في `src` و`href` و`srcset` و`gallery-data` داخل `dist/**/*.html`، وكذلك `url(...)` داخل `dist/**/*.css` و`import`/`from` داخل `dist/**/*.js`.
 
 ---
 
@@ -50,7 +50,7 @@
 | الملف | الوظيفة |
 | :--- | :--- |
 | `package.json` | يعرّف المشروع كـ ES Module ويحتوي على أوامر `build` (`node scripts/build.mjs && node scripts/check.mjs`) و `start` (`node scripts/preview.mjs`) و `check`. |
-| `vercel.json` | إعدادات النشر على Vercel: أمر البناء، مجلد `dist`، وترويسات `Cache-Control` و`X-Content-Type-Options` و`Referrer-Policy`. |
+| `vercel.json` | إعدادات النشر على Vercel: أمر البناء، مجلد `dist`، وترويسات `Cache-Control` (`immutable` لـ `/assets/*` و`must-revalidate` لـ `/js/*` و`/styles.css`) مع `X-Content-Type-Options` و`Referrer-Policy`. |
 | `.gitignore` | يستبعد `dist/` و`.vercel` و`.openai` من Git. |
 | `README.md` | التوثيق الأساسي للمشروع. |
 | `PROJECT_GUIDE.md` | هذا الملف الذي يشرح بنية المشروع وملفاته. |
@@ -82,11 +82,30 @@
 - **`public/`**: يحتوي على `robots.txt` والخطوط والصور ومجلدات `vendor/` (Three.js) و`work/` و`clients/`.
 - **`scripts/build.mjs`**: سكربت البناء الكامل لمجلد `dist/`.
 - **`scripts/preview.mjs`**: خادم المعاينة المحلي على `http://127.0.0.1:4173`.
-- **`scripts/check.mjs`**: سكربت فحص الروابط والأصول داخل `dist/**/*.html`.
+- **`scripts/check.mjs`**: سكربت فحص الروابط والأصول داخل `dist/` (HTML وCSS وJS).
 
 ---
 
-## 4. الأوامر الأساسية
+## 4. ترتيب أقسام الصفحة الحالية
+
+1. `section.hero` — القسم الرئيسي مع المجسم ثلاثي الأبعاد التفاعلي (دوران تلقائي + تحكم بالسحب بالماوس)
+2. `div.benefit-rail.hero-categories` — شريط الفئات السريع
+3. `#clients` — شريط الشركاء والعملاء المتحرك (Double Infinite Marquee)
+4. `#problem-solution` — مقارنة التجهيز التقليدي مع بوابة زويا
+5. `#how-it-works` — خطوات العمل التفاعلية مع مجسم التجميع (`aside.inline-cta` بعده)
+6. `#booth-preview` — المعاينة ثلاثية الأبعاد وتبديل الزوايا
+7. `#our-work` — معرض أعمال زويا (`aside.inline-cta.work-band` بعده)
+8. `#why-zoya` — لماذا زويا
+9. `#design-methods` — طرق التصميم الأربع
+10. `#catalog` — كتالوج المكونات
+11. `#pricing` — الأسعار وحساب التكلفة
+12. `#order-process` — خطوات متابعة الطلب
+13. `#faq` — الأسئلة الشائعة (مع عنوان `sticky` أثناء التمرير)
+14. `section.final-cta` — الدعوة النهائية للبدء
+
+---
+
+## 5. الأوامر الأساسية
 
 من داخل مجلد `zoya-portal`:
 

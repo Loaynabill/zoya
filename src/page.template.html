@@ -86,6 +86,20 @@
       </div>
     </section>
 
+    <section class="section why" id="why-zoya" aria-labelledby="why-title">
+      <div class="shell why-layout">
+        <figure class="why-image" data-reveal>
+          <img src="{{assetBase}}assets/work/cultures-2.webp" width="1450" height="1088" loading="lazy" decoding="async" alt="{{whyImageAlt}}">
+          <figcaption>{{whyImageCaption}}</figcaption>
+        </figure>
+        <div data-reveal>
+          <p class="eyebrow">{{whyLabel}}</p><h2 id="why-title">{{whyTitle}}</h2>
+          <ul class="why-reasons">{{whyReasons}}</ul>
+          <a class="button" href="{{portal}}" data-portal="why_zoya" data-magnetic>{{cta}}</a>
+        </div>
+      </div>
+    </section>
+
     <section class="process" id="how-it-works" aria-labelledby="process-title">
       <div class="shell process-layout">
         <div class="process-copy">
@@ -107,7 +121,7 @@
 
     <section class="section booth-preview" id="booth-preview" aria-labelledby="preview-title">
       <div class="shell preview-layout">
-        <figure class="hero-visual preview-visual" data-booth-view>
+        <figure class="hero-visual preview-visual" data-booth-view data-booth-variant="preview">
           <div class="hero-grid" aria-hidden="true"></div>
           <picture class="hero-poster">
             <source media="(max-width: 620px)" srcset="{{assetBase}}assets/hero-small.webp">
@@ -131,21 +145,38 @@
       </div>
     </section>
 
-    <aside class="inline-cta work-band" aria-label="{{workBand}}"><div class="shell band-inner"><p>{{workBand}}</p><a class="button" href="{{portal}}" data-portal="after_work" data-magnetic>{{cta}}</a></div></aside>
+    <section class="journey" id="booth-journey" aria-labelledby="journey-title" data-journey>
+      <div class="journey-sticky">
+        <div class="journey-stage">
+          <div class="journey-backdrop" aria-hidden="true"></div>
+          <div class="journey-grid" aria-hidden="true"></div>
+          <div class="journey-canvas" data-journey-canvas aria-hidden="true"></div>
+          <figure class="journey-media journey-media-fab" aria-hidden="true">
+            <img src="{{assetBase}}assets/work/coffee-3.webp" width="1450" height="1088" loading="lazy" decoding="async" alt="">
+          </figure>
+          <figure class="journey-media journey-media-final" aria-hidden="true">
+            <img src="{{assetBase}}assets/work/coffee-1.webp" width="1450" height="1088" loading="lazy" decoding="async" alt="">
+          </figure>
+          <div class="journey-vignette" aria-hidden="true"></div>
+        </div>
 
-    <section class="section why" id="why-zoya" aria-labelledby="why-title">
-      <div class="shell why-layout">
-        <figure class="why-image" data-reveal>
-          <img src="{{assetBase}}assets/work/cultures-2.webp" width="1450" height="1088" loading="lazy" decoding="async" alt="{{whyImageAlt}}">
-          <figcaption>{{whyImageCaption}}</figcaption>
-        </figure>
-        <div data-reveal>
-          <p class="eyebrow">{{whyLabel}}</p><h2 id="why-title">{{whyTitle}}</h2>
-          <ul class="why-reasons">{{whyReasons}}</ul>
-          <a class="button" href="{{portal}}" data-portal="why_zoya" data-magnetic>{{cta}}</a>
+        <div class="shell journey-overlay">
+          <header class="journey-header" data-journey-header>
+            <p class="eyebrow">{{journeyLabel}}</p>
+            <h2 id="journey-title">{{journeyTitle}}</h2>
+          </header>
+
+          <div class="journey-chapters" data-journey-chapters>{{journeyChapters}}</div>
+
+          <nav class="journey-rail" aria-label="{{journeyLabel}}">
+            <div class="journey-rail-bar" aria-hidden="true"><span data-journey-meter></span></div>
+            <div class="journey-dots">{{journeyDots}}</div>
+          </nav>
         </div>
       </div>
     </section>
+
+    <aside class="inline-cta work-band" aria-label="{{workBand}}"><div class="shell band-inner"><p>{{workBand}}</p><a class="button" href="{{portal}}" data-portal="after_work" data-magnetic>{{cta}}</a></div></aside>
 
     <section class="section methods" id="design-methods" aria-labelledby="methods-title">
       <div class="shell">
@@ -190,6 +221,13 @@
       </div>
     </section>
 
+    <section class="section testimonials" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="shell">
+        <div class="split-intro" data-reveal><div><p class="eyebrow">{{testimonialsLabel}}</p><h2 id="testimonials-title">{{testimonialsTitle}}</h2></div><p class="lead">{{testimonialsDescription}}</p></div>
+        <div class="testimonials-grid">{{testimonials}}</div>
+      </div>
+    </section>
+
     <section class="section faq" id="faq" aria-labelledby="faq-title">
       <div class="shell faq-layout">
         <div data-reveal><p class="eyebrow">{{faqLabel}}</p><h2 id="faq-title">{{faqTitle}}</h2></div>
@@ -198,19 +236,86 @@
     </section>
 
     <section class="final-cta" aria-labelledby="final-title">
-      <div class="shell final-inner" data-reveal>
-        <h2 id="final-title">{{finalTitle}}</h2>
-        <p>{{finalDescription}}</p>
-        <a class="button" href="{{portal}}" data-portal="footer" data-magnetic>{{cta}}</a>
+      <div class="shell" data-reveal>
+        <div class="final-header">
+          <div class="final-copy">
+            <p class="eyebrow">{{finalLabel}}</p>
+            <h2 id="final-title">{{finalTitle}}</h2>
+            <p>{{finalDescription}}</p>
+          </div>
+          <div class="final-actions">
+            <a class="button" href="{{portal}}" data-portal="footer" data-magnetic>{{cta}}</a>
+            <p class="hero-note">{{check}} {{paymentNote}}</p>
+          </div>
+        </div>
+
+        <div class="final-contact-grid">
+          <form class="final-form" data-contact-form>
+            <h3 class="form-heading">{{contactTitle}}</h3>
+            <div class="form-row-2">
+              <label><span>{{contactName}}</span><input type="text" name="name" required autocomplete="name" placeholder="{{contactNamePlaceholder}}"></label>
+              <label><span>{{contactCompany}}</span><input type="text" name="company" autocomplete="organization" placeholder="{{contactCompanyPlaceholder}}"></label>
+            </div>
+            <div class="form-row-2">
+              <label><span>{{contactEmail}}</span><input type="email" name="email" required autocomplete="email" placeholder="{{contactEmailPlaceholder}}"></label>
+              <label><span>{{contactPhone}}</span><input type="tel" name="phone" required autocomplete="tel" placeholder="{{contactPhonePlaceholder}}"></label>
+            </div>
+            <div class="form-group">
+              <span class="form-label">{{contactNeedLabel}}</span>
+              <div class="need-pills" role="group" aria-label="{{contactNeedLabel}}">{{contactNeedPills}}</div>
+              <input type="hidden" name="need" value="">
+            </div>
+            <label>
+              <span>{{contactAreaLabel}}</span>
+              <select name="area">
+                <option value="">{{contactAreaPlaceholder}}</option>
+                {{contactAreaOptions}}
+              </select>
+            </label>
+            <label><span>{{contactMessage}}</span><textarea name="details" rows="3" placeholder="{{contactMessagePlaceholder}}"></textarea></label>
+            <div class="form-submit-row">
+              <button class="button" type="submit">{{contactSubmit}}</button>
+              <p class="form-status" data-form-status aria-live="polite" hidden>{{contactSuccess}}</p>
+            </div>
+          </form>
+
+          <aside class="final-side" aria-label="{{contactTitle}}">
+            <div class="location-card" data-location-card>
+              <div class="location-map">
+                <div class="location-tabs" role="tablist" aria-label="{{contactTitle}}">{{locationTabs}}</div>
+                <iframe title="ZOYA Location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-location-frame src="https://maps.google.com/maps?q={{defaultLocationQuery}}&amp;t=&amp;z=12&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+              </div>
+              <div class="location-foot">
+                <span class="location-address">{{pinIcon}}<span data-location-address>{{defaultLocationAddress}}</span></span>
+                <a class="location-directions" data-location-directions href="https://maps.google.com/?q={{defaultLocationQuery}}" target="_blank" rel="noopener noreferrer">{{directionsLabel}} {{chevronNext}}</a>
+              </div>
+            </div>
+
+            <div class="contact-channels">
+              <a class="channel-card channel-whatsapp" href="{{whatsappUrl}}" target="_blank" rel="noopener noreferrer">
+                <span class="channel-icon">{{whatsappIcon}}</span>
+                <strong>{{channelWhatsapp}}</strong>
+              </a>
+              <a class="channel-card channel-call" href="tel:+966500000000">
+                <span class="channel-icon">{{phoneIcon}}</span>
+                <strong>{{channelCall}}</strong>
+              </a>
+              <a class="channel-card channel-email" href="mailto:hello@zoya.sa">
+                <span class="channel-icon">{{mailIcon}}</span>
+                <strong>{{channelEmail}}</strong>
+              </a>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
   </main>
   <footer class="site-footer">
     <div class="shell footer-inner">
-      <div><a class="brand" href="#top" aria-label="ZOYA Portal"><img src="{{assetBase}}assets/mark.webp" width="39" height="39" alt=""><span class="brand-name" dir="ltr">ZOYA<span>PORTAL</span></span></a><p>{{footerDescription}}</p></div>
+      <div><a class="brand" href="#top" aria-label="ZOYA Portal"><img src="{{assetBase}}assets/mark.webp" width="39" height="39" alt=""><span class="brand-name" dir="ltr">ZOYA<span>PORTAL</span></span></a><p>{{footerDescription}}</p><div class="footer-social" aria-label="{{socialLabel}}">{{socialLinks}}</div></div>
       <nav aria-label="{{footerNav}}">
         <div><p>{{quickLinks}}</p>{{footerLinks}}</div>
-        <div><p>{{supportLinks}}</p><a href="#faq">{{faqLink}}</a><a class="footer-sign-in" href="{{portal}}" data-portal="sign_in">{{signIn}}</a></div>
+        <div><p>{{supportLinks}}</p><a href="#testimonials">{{testimonialsLabel}}</a><a href="#faq">{{faqLink}}</a><a href="#final-title">{{contactLink}}</a><a class="footer-sign-in" href="{{portal}}" data-portal="sign_in">{{signIn}}</a></div>
       </nav>
     </div>
     <div class="footer-bottom"><div class="shell">

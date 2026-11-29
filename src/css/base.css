@@ -29,13 +29,13 @@
 :root[lang='ar'] { font-family: 'Year of Handicrafts', 'Noto Arabic', Roboto, Tahoma, sans-serif; }
 :root[data-theme='light'] {
   color-scheme: light;
-  --page: #faf8fd;
-  --surface: #f1ebf7;
-  --raised: #fff;
-  --text: #241833;
-  --muted: #5d506b;
-  --accent: #386b1b;
-  --line: #ddd2e8;
+  --page: #ffffff;
+  --surface: #f7f6fb;
+  --raised: #ffffff;
+  --text: #160f24;
+  --muted: #5b536d;
+  --accent: #6c2bd9;
+  --line: #e6e1f0;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

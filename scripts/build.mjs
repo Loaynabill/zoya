@@ -14,12 +14,20 @@ const origin = config.siteOrigin.replace(/\/$/, '');
 const escape = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 const serialize = (object) => JSON.stringify(object).replace(/</g, '\\u003c');
 
-const navigation = ['how-it-works', 'our-work', 'design-methods', 'pricing'];
+const navigation = ['clients', 'why-zoya', 'how-it-works', 'our-work', 'booth-journey', 'design-methods', 'pricing', 'faq', 'final-title'];
+const footerExplore = ['how-it-works', 'our-work', 'design-methods', 'pricing'];
+const socialPlatforms = [
+  ['facebook', 'Facebook'],
+  ['whatsapp', 'WhatsApp'],
+  ['instagram', 'Instagram'],
+  ['tiktok', 'TikTok'],
+  ['x', 'X'],
+];
 const methods = ['components', 'smart', 'studio', 'templates'];
 const methodIcons = ['layers', 'spark', 'cube', 'layout'];
 const catalogIcons = ['seat', 'screen', 'light', 'sign', 'frame', 'wall', 'layers', 'spark', 'scale'];
 const views = ['perspective', 'front', 'side', 'top'];
-const cssOrder = ['base', 'header', 'hero', 'process', 'methods', 'work', 'clients', 'pricing', 'faq', 'footer', 'responsive'];
+const cssOrder = ['base', 'header', 'hero', 'process', 'methods', 'work', 'journey', 'clients', 'pricing', 'testimonials', 'faq', 'footer', 'responsive'];
 
 function minifyCss(css) {
   return css
@@ -35,6 +43,10 @@ function renderPage(lang, local, assetBase) {
   const otherLang = rtl ? 'en' : 'ar';
   const asset = (path) => `${assetBase}assets/${path}`;
   const nav = local.nav.map((name, i) => `<a href="#${navigation[i]}">${escape(name)}</a>`).join('');
+  const footerNav = footerExplore.map((id) => {
+    const idx = navigation.indexOf(id);
+    return `<a href="#${id}">${escape(local.nav[idx])}</a>`;
+  }).join('');
   const photos = projects.map((project) => {
     const [title, category, ...alts] = project[lang];
     return { id: project.id, title, category, photos: alts.map((alt, index) => ({ alt, src: asset(`work/${project.id}-${index + 1}.webp`) })) };
@@ -53,7 +65,18 @@ function renderPage(lang, local, assetBase) {
     check: icon('check'), sun: icon('sun'), close: icon('close'),
     chevronPrev: icon(rtl ? 'right' : 'left'), chevronNext: icon(rtl ? 'left' : 'right'),
     nav,
-    footerLinks: `${nav}<a href="#catalog">${escape(local.catalogLabel)}</a><a href="#why-zoya">${escape(local.whyLabel)}</a>`,
+    footerLinks: `${footerNav}<a href="#catalog">${escape(local.catalogLabel)}</a><a href="#why-zoya">${escape(local.whyLabel)}</a>`,
+    socialLinks: socialPlatforms.map(([key, label]) => `<a href="${escape(config.social[key])}" target="_blank" rel="noopener noreferrer" aria-label="${label}">${icon(key)}</a>`).join(''),
+    whatsappUrl: escape(config.social.whatsapp),
+    whatsappIcon: icon('whatsapp'),
+    phoneIcon: icon('phone'),
+    mailIcon: icon('mail'),
+    pinIcon: icon('pin'),
+    contactNeedPills: local.contactNeeds.map((label, i) => `<button type="button" class="need-pill" data-need-pill aria-pressed="${i === 0}">${escape(label)}</button>`).join(''),
+    contactAreaOptions: local.contactAreas.map((label) => `<option value="${escape(label)}">${escape(label)}</option>`).join(''),
+    locationTabs: local.locations.map(([id, name, address, query], i) => `<button type="button" class="location-tab" data-location-tab="${escape(id)}" data-address="${escape(address)}" data-query="${escape(query)}" aria-pressed="${i === 0}">${escape(name)}</button>`).join(''),
+    defaultLocationAddress: escape(local.locations[0][2]),
+    defaultLocationQuery: escape(encodeURIComponent(local.locations[0][3])),
     schema: serialize({ '@context': 'https://schema.org', '@type': 'Organization', name: 'ZOYA', url: `${origin}/`, logo: `${origin}/assets/mark.webp` }),
     heroAlt: escape(featuredBooth.photos[0].alt),
     heroCaption: escape(featuredBooth.title),
@@ -82,6 +105,8 @@ function renderPage(lang, local, assetBase) {
       return `<article class="work-card" data-reveal><a href="${project.photos[0].src}" data-project="${project.id}"><div class="work-image"><img src="${cover}" srcset="${small} 560w, ${cover} 960w" sizes="(max-width: 620px) 92vw, (max-width: 840px) 45vw, 31vw" alt="${escape(project.photos[0].alt)}" width="960" height="672" loading="lazy" decoding="async"><span class="work-details" aria-hidden="true">${escape(local.workDetails)}</span></div><div class="work-copy"><div><p>${escape(project.category)}</p><h3>${escape(project.title)}</h3></div><span class="work-open">${icon('expand')}</span></div></a></article>`;
     }).join(''),
     photos: serialize(photos),
+    journeyChapters: local.journeyStages.map(([tag, title, text], index) => `<article class="journey-chapter" data-journey-chapter="${index}"${index === 0 ? ' data-active="true"' : ''}><span class="journey-tag">${String(index + 1).padStart(2, '0')} · ${escape(tag)}</span><h3>${escape(title)}</h3><p>${escape(text)}</p></article>`).join(''),
+    journeyDots: local.journeyStages.map(([tag], index) => `<button type="button" class="journey-dot" data-journey-step="${index}" aria-pressed="${index === 0}"><span>${String(index + 1).padStart(2, '0')}</span><span>${escape(tag)}</span></button>`).join(''),
     clientsRow1: clientLogos.slice(0, 19).map(([file, name]) => `<div class="marquee-logo"><img src="${asset(`clients/${file}`)}" alt="${escape(name)}" loading="lazy" decoding="async"></div>`).join(''),
     clientsRow2: clientLogos.slice(19).map(([file, name]) => `<div class="marquee-logo"><img src="${asset(`clients/${file}`)}" alt="${escape(name)}" loading="lazy" decoding="async"></div>`).join(''),
     catalog: local.catalog.map(category).join(''),
@@ -99,6 +124,13 @@ function renderPage(lang, local, assetBase) {
               <div class="order-outcome"><span>${escape(local.orderOutcome)}</span><strong>${escape(outcome)}</strong></div>
             </details>
           </li>`).join('\n          '),
+    testimonials: local.testimonials.map(([quote, author, role, projectName, projectId]) => `<article class="testimonial-card" data-reveal>
+            <blockquote><p>“${escape(quote)}”</p></blockquote>
+            <footer class="testimonial-meta">
+              <div><cite>${escape(author)}</cite><span>${escape(role)}</span></div>
+              <a class="testimonial-project" href="#our-work" data-project="${escape(projectId)}">${escape(projectName)}</a>
+            </footer>
+          </article>`).join('\n          '),
     faq: local.faq.map(([question, answer]) => faq(question, escape(answer))).join('') + faq(local.previousWorkQuestion, `${escape(local.previousWorkAnswer)} <a href="#our-work">${escape(local.seeWork)}</a>`),
   };
 

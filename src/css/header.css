@@ -1,11 +1,11 @@
-.site-header { position: sticky; inset-block-start: 0; z-index: 10; background: var(--page); border-block-end: 1px solid var(--line); }
+.site-header { position: sticky; inset-block-start: 0; z-index: 10; background: color-mix(in srgb, var(--page) 82%, transparent); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-block-end: 1px solid var(--line); }
 .header-inner { display: flex; justify-content: space-between; align-items: center; min-height: calc(var(--header) - 1px); gap: 22px; }
 .brand { display: inline-flex; align-items: center; flex: none; gap: 10px; text-decoration: none; }
 .brand img { inline-size: 35px; block-size: 35px; }
 .brand-name { font: 800 1.22rem/.94 Roboto, Arial, sans-serif; letter-spacing: -.045em; }
 .brand-name span { display: block; margin-block-start: 5px; font-size: .60rem; font-weight: 600; letter-spacing: .20em; }
 .main-nav, .header-actions { display: flex; align-items: center; }
-.main-nav { gap: clamp(16px, 2.6vw, 40px); }
+.main-nav { gap: clamp(10px, 1.4vw, 24px); }
 .main-nav a, .login, .language { font-size: .875rem; text-decoration: none; font-weight: 600; }
 .main-nav a, .login { position: relative; padding-block: 12px; color: var(--muted); white-space: nowrap; transition: color .2s; }
 .main-nav a::after, .login::after { content: ''; position: absolute; inset: auto 0 4px; height: 1px; background: var(--accent); scale: 0 1; transition: scale .25s; }
