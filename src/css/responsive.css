@@ -120,4 +120,7 @@
   .marquee-row { overflow-x: auto; }
   .button { translate: none !important; }
 }
+@media (min-width: 1441px) {
+  .section, .clients, .final-cta { min-block-size: auto; }
+}
 

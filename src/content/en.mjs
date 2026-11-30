@@ -87,6 +87,7 @@ export const en = {
   testimonialsLabel: 'Client feedback',
   testimonialsTitle: 'What clients say about working with ZOYA.',
   testimonialsDescription: 'Short notes from teams and organizers who partnered with us on real exhibitions and events.',
+  prevTestimonial: 'Previous review', nextTestimonial: 'Next review',
   testimonials: [
     ['Seeing the booth in 3D before production cut down our review rounds and helped us approve the final layout with confidence.', 'Marketing Team', 'Exhibitor', 'International Coffee & Chocolate Exhibition', 'coffee'],
     ['Attention to visual identity and clean finishing on site came through in every detail of the exhibition space.', 'Exhibition Management', 'Cultural Partner', 'Between Two Cultures', 'cultures'],

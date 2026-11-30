@@ -10,10 +10,11 @@
     padding-inline: 0;
 }
 
-.testimonials .split-intro {
+.testimonials .section-heading {
     max-inline-size: var(--shell);
     margin-inline: auto;
     padding-inline: var(--gutter);
+    margin-block-end: 0;
 }
 
 .testimonials-grid {

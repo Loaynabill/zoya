@@ -11,6 +11,8 @@
 - **HTML5 & Vanilla CSS (`src/css/*.css`)**:
   - تصميم متجاوب بالكامل يدعم العربية (`dir="rtl"`) والإنجليزية (`dir="ltr"`) باستخدام خصائص CSS المنطقية (`inline-size`, `block-size`, `padding-inline`, `margin-block-start`).
   - ملفات CSS مقسمة حسب الأقسام داخل `src/css/` وتُجمع وتُضغط في `dist/styles.css` وقت البناء.
+  - ارتفاع شاشة كاملة (`min-block-size: 100svh`) للأقسام الرئيسية، مع أقسام `Full-Width` متوافقة مع محاذاة أول كارت على خط العناوين.
+  - نظام ألوان مزدوج (`Dark Mode` افتراضي + `Light Mode` هادئ بأزرار بنفسجية، مع إبقاء أقسام العرض البصري والـ 3D داكنة في الوضع الفاتح بأسلوب Apple).
 - **Vanilla JavaScript (ES Modules)**:
   - ملفات JS مقسمة بنظام الوحدات (`type="module"`) في `src/js/` وتُنسخ إلى `dist/js/` بدون Webpack أو Vite.
 - **Three.js (مستضاف محليًا)**:
@@ -96,8 +98,8 @@
 5. `#why-zoya` — لماذا زويا
 6. `#how-it-works` — خطوات تصميم الجناح عبر زويا مع مجسم الجناح الدائري التفاعلي (`makeAssemblyBooth`) و`aside.inline-cta` بعده
 7. `#booth-preview` — المعاينة ثلاثية الأبعاد بمجسم مميز (`makePreviewBooth`) يظهر ثابتًا أولًا ثم يتحول لنموذج تفاعلي مع تبديل الزوايا
-8. `#our-work` — معرض أعمال زويا بكروت بأسلوب Apple وعرض أفقي متحرك مع التمرير (`Sticky Horizontal Showcase`)
-9. `#booth-journey` — قصة «من الفكرة إلى جناح المعرض» بأسلوب Apple Vision Pro Scrollytelling (تصور، تصميم، تصنيع، تركيب) و`aside.inline-cta.work-band` بعده
+8. `#our-work` — معرض أعمال زويا بكروت **Landscape (`16/10`)** بأسلوب Apple وعرض أفقي متحرك مع التمرير (`Sticky Horizontal Showcase`)
+9. `#booth-journey` — قصة «من الفكرة إلى جناح المعرض» بأسلوب Apple Vision Pro Scrollytelling (تصور، تصميم، تصنيع، تركيب) متناسقة على الديسكتوب والموبايل، و`aside.inline-cta.work-band` بعده
 10. `#design-methods` — طرق التصميم الأربع (كروت عرض كاملة بأسلوب Apple وكاروسيل Full-Width)
 11. `#catalog` — كتالوج المكونات
 12. `#pricing` — الأسعار وحساب التكلفة

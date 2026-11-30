@@ -223,8 +223,14 @@
 
     <section class="section testimonials" id="testimonials" aria-labelledby="testimonials-title">
       <div class="shell">
-        <div class="split-intro" data-reveal><div><p class="eyebrow">{{testimonialsLabel}}</p><h2 id="testimonials-title">{{testimonialsTitle}}</h2></div><p class="lead">{{testimonialsDescription}}</p></div>
-        <div class="testimonials-grid">{{testimonials}}</div>
+        <div class="section-heading" data-reveal>
+          <div><p class="eyebrow">{{testimonialsLabel}}</p><h2 id="testimonials-title">{{testimonialsTitle}}</h2><p class="lead">{{testimonialsDescription}}</p></div>
+          <div class="carousel-controls" data-testimonial-controls hidden>
+            <button type="button" class="icon-control" data-carousel-prev aria-controls="testimonial-track" aria-label="{{prevTestimonial}}">{{chevronPrev}}</button>
+            <button type="button" class="icon-control" data-carousel-next aria-controls="testimonial-track" aria-label="{{nextTestimonial}}">{{chevronNext}}</button>
+          </div>
+        </div>
+        <div class="testimonials-grid" id="testimonial-track" tabindex="0" aria-label="{{testimonialsLabel}}">{{testimonials}}</div>
       </div>
     </section>
 

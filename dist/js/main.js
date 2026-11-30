@@ -53,11 +53,11 @@ function setupHeader() {
   });
 }
 
-function setupMethods() {
-  const track = document.querySelector('.method-track');
-  const controls = document.querySelector('[data-method-controls]');
-  const previous = controls.querySelector('[data-method-prev]');
-  const next = controls.querySelector('[data-method-next]');
+function setupCarousel(track, controls) {
+  if (!track || !controls) return;
+  const previous = controls.querySelector('[data-carousel-prev], [data-method-prev]');
+  const next = controls.querySelector('[data-carousel-next], [data-method-next]');
+  if (!previous || !next) return;
 
   function update() {
     const position = Math.abs(track.scrollLeft);
@@ -83,6 +83,11 @@ function setupMethods() {
   if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
   else window.addEventListener('resize', update);
   update();
+}
+
+function setupCarousels() {
+  setupCarousel(document.querySelector('.method-track'), document.querySelector('[data-method-controls]'));
+  setupCarousel(document.querySelector('#testimonial-track'), document.querySelector('[data-testimonial-controls]'));
 }
 
 function setupOrderTrack() {
@@ -245,7 +250,7 @@ function setupContactForm() {
 
 setupHeader();
 setupPortalLinks();
-setupMethods();
+setupCarousels();
 setupOrderTrack();
 setupGallery();
 setupContactForm();
