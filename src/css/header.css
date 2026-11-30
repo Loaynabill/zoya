@@ -29,6 +29,10 @@
 
 .button { display: inline-flex; justify-content: center; align-items: center; min-block-size: 53px; padding: 11px 20px; background: var(--lime); color: #17220c; border: 1px solid var(--lime); border-radius: 6px; font-size: .95rem; line-height: 1.35; text-align: center; font-weight: 800; text-decoration: none; transition: background .2s, color .2s, border-color .2s, translate .25s, box-shadow .25s; }
 .button:hover { background: #b8f681; border-color: #b8f681; box-shadow: 0 5px 24px #93e34d27; }
+:root[data-theme='light'] .button:not(.button-outline) { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+:root[data-theme='light'] .button:not(.button-outline):hover { background: #521dad; border-color: #521dad; box-shadow: 0 6px 20px rgba(99, 39, 199, .22); }
+:root[data-theme='light'] .work-band .button { background: var(--lime); color: #17220c; border-color: var(--lime); }
+:root[data-theme='light'] .work-band .button:hover { background: #b8f681; border-color: #b8f681; }
 .button:active { scale: .98; }
 .button-small { min-block-size: 42px; padding: 9px 14px; font-size: .825rem; }
 .button-outline { background: transparent; color: var(--text); border-color: var(--line); }

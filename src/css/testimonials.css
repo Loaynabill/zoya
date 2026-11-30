@@ -1,14 +1,105 @@
-.testimonials { background: var(--surface); border-block-end: 1px solid var(--line); overflow: clip; }
-.testimonials .shell { width: 100%; max-inline-size: none; padding-inline: 0; }
-.testimonials .split-intro { max-inline-size: var(--shell); margin-inline: auto; padding-inline: var(--gutter); }
-.testimonials-grid { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(18rem, calc((100% - 34px) / 3.15), 25rem); gap: 17px; margin-block-start: 28px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-inline: contain; scrollbar-color: var(--line) transparent; scrollbar-width: thin; scroll-padding-inline: max(var(--gutter), calc((100vw - var(--shell)) / 2 + var(--gutter))); padding: 10px max(var(--gutter), calc((100vw - var(--shell)) / 2 + var(--gutter))) 34px; }
-.testimonial-card { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-inline-size: 0; scroll-snap-align: start; padding: clamp(20px, 2.6vw, 28px); border: 1px solid var(--line); border-radius: 12px; background: var(--raised); transition: transform .25s cubic-bezier(.2,.6,.2,1), border-color .25s, box-shadow .25s; }
-.testimonial-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); box-shadow: 0 14px 32px -18px color-mix(in srgb, var(--accent) 40%, transparent); }
-.testimonial-card blockquote { margin: 0; }
-.testimonial-card blockquote p { font-size: clamp(.98rem, 1.25vw, 1.08rem); line-height: 1.75; color: var(--text); }
-.testimonial-meta { display: flex; flex-direction: column; align-items: start; gap: 10px; padding-block-start: 16px; border-block-start: 1px solid var(--line); }
-.testimonial-meta cite { display: block; font-style: normal; font-weight: 700; font-size: .95rem; color: var(--text); }
-.testimonial-meta span { display: block; margin-block-start: 2px; font-size: .84rem; color: var(--muted); }
-.testimonial-project { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); font-size: .8rem; font-weight: 650; text-decoration: none; transition: border-color .2s, background-color .2s; }
-.testimonial-project:hover { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.testimonials {
+    background: var(--surface);
+    border-block-end: 1px solid var(--line);
+    overflow: clip;
+}
 
+.testimonials .shell {
+    width: 100%;
+    max-inline-size: none;
+    padding-inline: 0;
+}
+
+.testimonials .split-intro {
+    max-inline-size: var(--shell);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.testimonials-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(18rem, calc((100% - 34px) / 3.15), 25rem);
+    gap: 17px;
+    margin-block-start: 28px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-inline: contain;
+    scrollbar-color: var(--line) transparent;
+    scrollbar-width: thin;
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--shell)) / 2 + var(--gutter)));
+    padding: 10px max(var(--gutter), calc((100vw - var(--shell)) / 2 + var(--gutter))) 34px;
+}
+
+.testimonial-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+    min-inline-size: 0;
+    scroll-snap-align: start;
+    padding: clamp(20px, 2.6vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--raised);
+    transition: transform .25s cubic-bezier(.2, .6, .2, 1), border-color .25s, box-shadow .25s;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+    box-shadow: 0 14px 32px -18px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.testimonial-card blockquote {
+    margin: 0;
+}
+
+.testimonial-card blockquote p {
+    font-size: clamp(.98rem, 1.25vw, 1.08rem);
+    line-height: 1.75;
+    color: var(--text);
+}
+
+.testimonial-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+    padding-block-start: 16px;
+    border-block-start: 1px solid var(--line);
+}
+
+.testimonial-meta cite {
+    display: block;
+    font-style: normal;
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--text);
+}
+
+.testimonial-meta span {
+    display: block;
+    margin-block-start: 2px;
+    font-size: .84rem;
+    color: var(--muted);
+}
+
+.testimonial-project {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 99px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    color: var(--accent);
+    font-size: .8rem;
+    font-weight: 650;
+    text-decoration: none;
+    transition: border-color .2s, background-color .2s;
+}
+
+.testimonial-project:hover {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 18%, transparent);
+}

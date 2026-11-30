@@ -6,11 +6,11 @@
 .work.is-scroll-track .shell { position: sticky; top: 0; min-block-size: 100svh; display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; padding-block: calc(var(--header) + 18px) 32px; overflow: hidden; }
 .work.is-scroll-track .split-intro { width: 100%; }
 .work.is-scroll-track .work-grid { display: flex; flex-wrap: nowrap; width: max-content; gap: 22px; margin-block-start: clamp(24px, 3vw, 40px); padding-inline: max(var(--gutter), calc((100vw - var(--shell)) / 2 + var(--gutter))); will-change: transform; }
-.work.is-scroll-track .work-card { flex: none; inline-size: clamp(280px, 28vw, 410px); }
+.work.is-scroll-track .work-card { flex: none; inline-size: clamp(320px, 34vw, 500px); }
 .work-card { min-width: 0; }
 .work-card a { position: relative; display: block; text-decoration: none; border-radius: 26px; overflow: hidden; background: #140d22; border: 1px solid rgba(255, 255, 255, .1); box-shadow: 0 8px 20px rgba(6, 3, 14, .22); perspective: 1000px; transition: transform .36s cubic-bezier(.22, 1, .36, 1), border-color .28s, box-shadow .36s; }
 .work-card a:hover, .work-card a:focus-visible { transform: translateY(-2px); border-color: rgba(255, 255, 255, .24); box-shadow: 0 12px 24px rgba(6, 3, 14, .32); }
-.work-image { aspect-ratio: 10 / 11; overflow: hidden; position: relative; background: var(--raised); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .32s ease-out; }
+.work-image { aspect-ratio: 16 / 10; overflow: hidden; position: relative; background: var(--raised); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .32s ease-out; }
 .work-image::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(10, 6, 18, .42) 0%, rgba(10, 6, 18, .04) 40%, rgba(10, 6, 18, .88) 100%); }
 .work-image img { height: 100%; width: 100%; object-fit: cover; transform: translate3d(var(--photo-x, 0px), var(--photo-y, 0px), 0) scale(1.08); transition: scale .7s cubic-bezier(.22, 1, .36, 1), filter .35s; }
 .work-card a:hover img { scale: 1.05; }

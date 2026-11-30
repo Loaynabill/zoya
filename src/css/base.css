@@ -29,13 +29,24 @@
 :root[lang='ar'] { font-family: 'Year of Handicrafts', 'Noto Arabic', Roboto, Tahoma, sans-serif; }
 :root[data-theme='light'] {
   color-scheme: light;
-  --page: #ffffff;
-  --surface: #f7f6fb;
+  --page: #faf9fc;
+  --surface: #f2eff7;
   --raised: #ffffff;
-  --text: #160f24;
-  --muted: #5b536d;
-  --accent: #6c2bd9;
-  --line: #e6e1f0;
+  --text: #181226;
+  --muted: #5e5572;
+  --accent: #6327c7;
+  --line: #e4dff0;
+}
+:root[data-theme='light'] :is(.booth-preview, .work, .work-band, .methods) {
+  color-scheme: dark;
+  --page: #151024;
+  --surface: #1b152d;
+  --raised: #221b38;
+  --text: #f7f4fc;
+  --muted: #c6bdd4;
+  --accent: #a6e374;
+  --line: #362c4d;
+  color: var(--text);
 }
 
 *, *::before, *::after { box-sizing: border-box; }

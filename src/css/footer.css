@@ -74,6 +74,11 @@
     background: linear-gradient(180deg, color-mix(in srgb, var(--raised) 92%, var(--indigo)) 0%, var(--raised) 100%);
 }
 
+:root[data-theme='light'] .final-form {
+    background: var(--raised);
+    box-shadow: 0 10px 30px rgba(24, 18, 38, .05);
+}
+
 .form-heading {
     font-size: clamp(1.12rem, 1.5vw, 1.32rem);
     color: var(--text);
@@ -295,6 +300,11 @@
 .location-tab[aria-pressed='true'] {
     background: var(--lime);
     color: #100a1c;
+}
+
+:root[data-theme='light'] .location-tab[aria-pressed='true'] {
+    background: var(--accent);
+    color: #ffffff;
 }
 
 .location-map iframe {
